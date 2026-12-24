@@ -34,7 +34,7 @@ export const HOME_HERO_SLIDES = [
     necBadge: 'NEC 410 • WET-LOCATION',
     priceHint: '$400 – $2,800',
     tag: 'COASTAL EXTERIOR & PALM UPLIGHTING',
-    locationVibe: 'Shore Drive & Oceanfront Ready',
+    locationVibe: 'Virginia Beach & Oceanfront Ready',
     serviceLink: '/services/custom-lighting-installation/',
   },
   {
@@ -214,7 +214,7 @@ export const HOME_CITY_HUBS = [
     name: 'Virginia Beach',
     slug: '/virginia-beach-electrician',
     zips: '23451 – 23464',
-    corridor: 'Shore Dr • Oceanfront • Great Neck • Sandbridge',
+    corridor: 'Oceanfront • Great Neck • Town Center • Sandbridge',
     description:
       'Coastal 200A/400A panel upgrades, Level 2 EV chargers, saltwater pool automation pads, and hurricane standby generators.',
     photo: getPhotoByBase('img_4878'),

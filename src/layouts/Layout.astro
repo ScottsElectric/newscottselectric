@@ -32,13 +32,13 @@ const rawPath = Astro.url.pathname.endsWith('/') ? Astro.url.pathname : `${Astro
 const normalizedCanonical = `${siteConfig.url}${rawPath === '//' ? '/' : rawPath}`;
 
 const {
-  title = "24/7 Emergency Electrician, 200A Panel Upgrades & EV Chargers in Virginia Beach, Norfolk & 757 | Scott's Electric",
-  description = "Licensed Virginia Master Electrician serving all 7 cities of Hampton Roads (757). 24/7 Emergency Electrical Repair, 200A/400A Panel Upgrades, Level 2 EV Chargers, 3-Phase Commercial & Standby Generators. Call (757) 536-0478.",
+  title = "Virginia Beach & 757 24/7 Emergency Electrician, 200A Panel Upgrades & EV Chargers | Scott's Electric",
+  description = "Licensed Virginia Master Electrician serving Virginia Beach & all 7 cities of Hampton Roads (757). 24/7 Emergency Electrical Repair, 200A/400A Panel Upgrades, Level 2 EV Chargers, 3-Phase Commercial & Standby Generators. Call (757) 536-0478.",
   cityName = "Hampton Roads",
   serviceName = "24/7 Master Electrician Services",
   canonicalUrl = normalizedCanonical,
   ogImage = siteConfig.heroImage,
-  keywords = `24/7 emergency electrician ${cityName}, 200 amp panel upgrade ${cityName}, licensed master electrician 757, EV charger installation ${cityName}, standby generator installation Virginia Beach, commercial 3-phase electrician Norfolk, pool wiring Chesapeake, Scott's Electric`,
+  keywords = `electrician Virginia Beach, 24/7 emergency electrician ${cityName}, 200 amp panel upgrade ${cityName}, licensed master electrician Virginia Beach 757, EV charger installation ${cityName}, standby generator installation Virginia Beach, commercial 3-phase electrician Norfolk, pool wiring Virginia Beach Chesapeake, Scott's Electric`,
   breadcrumbs,
   customSchema,
   isServicePage = false,
@@ -47,8 +47,8 @@ const {
 } = Astro.props;
 
 const currentArea = siteConfig.serviceAreas.find(a => a.name.toLowerCase() === cityName.toLowerCase());
-const geoLatitude = currentArea ? currentArea.geo.latitude : siteConfig.hqGeo.latitude;
-const geoLongitude = currentArea ? currentArea.geo.longitude : siteConfig.hqGeo.longitude;
+const geoLatitude = currentArea ? currentArea.geo.latitude : siteConfig.primaryGeo.latitude;
+const geoLongitude = currentArea ? currentArea.geo.longitude : siteConfig.primaryGeo.longitude;
 const geoRegion = "US-VA";
 const geoPlacename = cityName === "Hampton Roads" ? "Virginia Beach" : cityName;
 ---
@@ -110,6 +110,7 @@ const geoPlacename = cityName === "Hampton Roads" ? "Virginia Beach" : cityName;
   <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
   <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM Agent Summary" />
   <link rel="alternate" type="text/plain" href="/llms-full.txt" title="Exhaustive LLM Knowledge Graph" />
+  <link rel="alternate" type="application/ld+json" href="/entity.json" title="Structured Entity Knowledge Graph (JSON-LD)" />
   <link rel="alternate" type="text/html" href="/ax/" title="Agent Experience (AX) Entity Cockpit" />
 
   <!-- Favicons & Apple Touch Icon -->

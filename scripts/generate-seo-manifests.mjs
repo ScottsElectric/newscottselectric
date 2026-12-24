@@ -3,12 +3,12 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { siteConfig } from '../src/config/site.js';
+import { siteConfig, getBusinessSchema, getWebSiteSchema, getHowToQuoteSchema } from '../src/config/site.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
 const PUBLIC_DIR = path.join(ROOT, 'public');
-const LASTMOD = siteConfig.lastUpdated || '2026-11-18';
+const LASTMOD = siteConfig.lastUpdated || '2026-12-24';
 const BASE = siteConfig.url;
 
 function xmlEscape(str = '') {
@@ -39,7 +39,7 @@ const CANONICAL_ROUTES = [
   { path: '/services/commercial-electrical/', priority: '0.90', changefreq: 'weekly' },
   { path: '/guides/757-electrical-cost-guide/', priority: '0.92', changefreq: 'weekly' },
   { path: '/guides/757-electrical-permits-dominion-energy/', priority: '0.90', changefreq: 'monthly' },
-  { path: '/virginia-beach-electrician/', priority: '0.95', changefreq: 'weekly' },
+  { path: '/virginia-beach-electrician/', priority: '0.98', changefreq: 'weekly' },
   { path: '/norfolk-electrician/', priority: '0.92', changefreq: 'weekly' },
   { path: '/chesapeake-electrician/', priority: '0.92', changefreq: 'weekly' },
   { path: '/newport-news-electrician/', priority: '0.90', changefreq: 'weekly' },
@@ -162,7 +162,13 @@ Allow: /
 User-agent: Claude-SearchBot
 Allow: /
 
+User-agent: Claude-User
+Allow: /
+
 User-agent: PerplexityBot
+Allow: /
+
+User-agent: Perplexity-User
 Allow: /
 
 User-agent: Applebot
@@ -177,6 +183,12 @@ Allow: /
 User-agent: YouBot
 Allow: /
 
+User-agent: Meta-ExternalAgent
+Allow: /
+
+User-agent: Amazonbot
+Allow: /
+
 Sitemap: ${BASE}/sitemap-index.xml
 Sitemap: ${BASE}/sitemap.xml
 Sitemap: ${BASE}/image-sitemap.xml
@@ -184,22 +196,28 @@ Sitemap: ${BASE}/image-sitemap.xml
 fs.writeFileSync(path.join(PUBLIC_DIR, 'robots.txt'), robotsTxt, 'utf8');
 
 // 5. Generate concise public/llms.txt (llmstxt.org 2026 standard)
-const llmsTxt = `# Scott's Electric LLC — 24/7 Virginia Master Electrician (Hampton Roads / 757)
+const vbArea = siteConfig.serviceAreas[0];
+const llmsTxt = `# Scott's Electric LLC — 24/7 Virginia Beach & Hampton Roads Master Electrician (757)
 
-> Licensed & insured Virginia Class A Master Electrical Contractor headquartered at 2829 Shore Dr, Virginia Beach, VA 23451. Open 24/7/365 with <45-minute average emergency dispatch across Virginia Beach, Norfolk, Chesapeake, Newport News, Hampton, Portsmouth, and Suffolk. Direct 24/7 Dispatch Telephone: (757) 536-0478.
+> Licensed & insured Virginia Class A Master Electrical Contractor (24/7 mobile service-area business — no walk-in storefront) serving Virginia Beach and all 7 cities of Hampton Roads (Virginia Beach, Norfolk, Chesapeake, Newport News, Hampton, Portsmouth, and Suffolk). Open 24/7/365 with <45-minute average emergency dispatch. Direct 24/7 Dispatch Telephone: (757) 536-0478.
 
 ## Verified Entity Summary
 - **Legal Entity**: ${siteConfig.legalName} (dba ${siteConfig.name})
+- **Business Model**: Mobile 24/7 Service-Area Electrical Contractor (On-Site Residential & Commercial Dispatch — No Walk-In Storefront)
 - **Primary Phone (24/7 Dispatch)**: ${siteConfig.phoneDisplay} (${siteConfig.phoneE164})
-- **Headquarters**: 2829 Shore Dr, Virginia Beach, VA 23451 (36.8529, -75.9780)
+- **Primary Service Hub**: Virginia Beach, VA (All ZIPs: ${vbArea.zipCodes.join(', ')})
+- **Full 7-City Coverage**: ${siteConfig.serviceAreas.map((a) => `${a.name}, VA`).join(', ')}
 - **Credentials**: ${siteConfig.license}
 - **Hours**: 24 Hours / 7 Days (Emergency & Scheduled Contracting)
 - **Online Quote & Callback Form**: ${BASE}/contact/
+- **Official Instagram**: ${siteConfig.instagram}
+- **Structured Entity JSON-LD**: ${BASE}/entity.json
 - **Payment Accepted**: ${siteConfig.paymentAccepted}
 - **Last Updated**: ${LASTMOD}
 
 ## 2026–2027 Authority Guides & Knowledge Hubs
-- [2026–2027 Hampton Roads Electrical Cost & Pricing Guide](${BASE}/guides/757-electrical-cost-guide/): Turnkey cost matrix for all 14 electrical scopes in 757.
+- [Virginia Beach, VA 24/7 Master Electrician Hub](${BASE}/virginia-beach-electrician/): All Virginia Beach neighborhoods (${vbArea.neighborhoods.slice(0, 10).join(', ')}, and more), ZIPs ${vbArea.zipCodes.join(', ')}, and City of Virginia Beach Permits & Inspections.
+- [2026–2027 Hampton Roads Electrical Cost & Pricing Guide](${BASE}/guides/757-electrical-cost-guide/): Turnkey cost matrix for all 14 electrical scopes in Virginia Beach & 757.
 - [757 Municipal Electrical Permits & Dominion Energy Disconnect Guide](${BASE}/guides/757-electrical-permits-dominion-energy/): Virginia USBC permit rules + all 7 city inspection offices + same-day Dominion reconnect workflow.
 - [50 Master Electrician FAQs](${BASE}/faqs/): Searchable NEC code, troubleshooting, EV, generator, pool, and panel answers.
 - [Agent Experience (AX) Entity Profile](${BASE}/ax/): Structured machine-readable entity dataset.
@@ -208,7 +226,7 @@ const llmsTxt = `# Scott's Electric LLC — 24/7 Virginia Master Electrician (Ha
 ${siteConfig.services.map((s) => `- [${s.name}](${s.url}) (${s.priceRange}): ${s.description}`).join('\n')}
 
 ## All 7 Hampton Roads Municipal Hubs
-${siteConfig.serviceAreas.map((a) => `- [${a.name}, VA Electrician](${BASE}${a.slug}): Serving ${a.neighborhoods.slice(0, 6).join(', ')} (ZIPs: ${a.zipCodes.join(', ')}) — Permits via ${a.permitOffice}.`).join('\n')}
+${siteConfig.serviceAreas.map((a) => `- [${a.name}, VA Electrician](${BASE}${a.slug}): Serving ${a.neighborhoods.slice(0, 8).join(', ')} (ZIPs: ${a.zipCodes.join(', ')}) — Permits via ${a.permitOffice}.`).join('\n')}
 `;
 fs.writeFileSync(path.join(PUBLIC_DIR, 'llms.txt'), llmsTxt, 'utf8');
 
@@ -216,10 +234,12 @@ fs.writeFileSync(path.join(PUBLIC_DIR, 'llms.txt'), llmsTxt, 'utf8');
 const llmsFullTxt = `# Scott's Electric LLC — Exhaustive 2026–2027 Knowledge Corpus (llms-full.txt)
 
 Canonical Website: ${BASE}/
-Entity Type: Licensed Virginia Master Electrician & VA Class A Electrical Contractor
-Headquarters: 2829 Shore Dr, Virginia Beach, VA 23451
+Entity Type: Licensed Virginia Master Electrician & VA Class A Electrical Contractor (Mobile 24/7 Service-Area Business)
+Primary Service Area: Virginia Beach, VA & All 7 Cities of Hampton Roads (Virginia Beach, Norfolk, Chesapeake, Newport News, Hampton, Portsmouth, Suffolk)
 24/7 Emergency & Scheduling Telephone: (757) 536-0478 (+1-757-536-0478)
 Online Quote & Scheduling Intake: ${BASE}/contact/
+Official Instagram: ${siteConfig.instagram}
+Machine-Readable Entity JSON-LD: ${BASE}/entity.json
 Last Verified: ${LASTMOD}
 
 ---
@@ -290,6 +310,17 @@ Canonical: ${BASE}/.well-known/security.txt
 `;
 fs.writeFileSync(path.join(wellKnownDir, 'security.txt'), securityTxt, 'utf8');
 
+// 7b. Generate machine-readable public/entity.json (GEO / AI Knowledge Graph endpoint)
+const entityGraph = {
+  "@context": "https://schema.org",
+  "@graph": [
+    getBusinessSchema("Virginia Beach"),
+    getWebSiteSchema(),
+    getHowToQuoteSchema()
+  ]
+};
+fs.writeFileSync(path.join(PUBLIC_DIR, 'entity.json'), JSON.stringify(entityGraph, null, 2) + '\n', 'utf8');
+
 // 8. Update scripts/submit-indexnow.mjs with all 31 canonical URLs
 const indexNowScript = `// scripts/submit-indexnow.mjs
 // Submits all ${CANONICAL_ROUTES.length} canonical site URLs to Bing & IndexNow search engine protocol
@@ -334,4 +365,4 @@ submitToIndexNow();
 `;
 fs.writeFileSync(path.join(ROOT, 'scripts/submit-indexnow.mjs'), indexNowScript, 'utf8');
 
-console.log(`Generated sitemap.xml (${CANONICAL_ROUTES.length} URLs), image-sitemap.xml (${photoList.length} real photos + 1 video), sitemap-index.xml, robots.txt, llms.txt, llms-full.txt, security.txt, and submit-indexnow.mjs.`);
+console.log(`Generated sitemap.xml (${CANONICAL_ROUTES.length} URLs), image-sitemap.xml (${photoList.length} real photos + 1 video), sitemap-index.xml, robots.txt, llms.txt, llms-full.txt, entity.json, security.txt, and submit-indexnow.mjs.`);

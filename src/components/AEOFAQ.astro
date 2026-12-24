@@ -1,4 +1,6 @@
 ---
+import { siteConfig } from '../config/site.js';
+
 interface FAQItem {
   question: string;
   answer: string;
@@ -9,6 +11,9 @@ interface Props {
   title?: string;
   cityName?: string;
 }
+
+const rawPath = Astro.url.pathname.endsWith('/') ? Astro.url.pathname : `${Astro.url.pathname}/`;
+const pageUrl = `${siteConfig.url}${rawPath === '//' ? '/' : rawPath}`;
 
 const defaultFaqs: FAQItem[] = [
   {
@@ -66,12 +71,18 @@ const { faqs = defaultFaqs, title = "757 Electrical Cost, Code & Emergency Dispa
 const faqSchema = {
   "@context": "https://schema.org",
   "@type": "FAQPage",
+  "@id": `${pageUrl}#faqpage`,
+  "url": pageUrl,
+  "inLanguage": "en-US",
+  "isPartOf": { "@id": `${pageUrl}#webpage` },
+  "about": { "@id": `${siteConfig.url}/#organization` },
   "mainEntity": faqs.map(faq => ({
     "@type": "Question",
     "name": faq.question,
     "acceptedAnswer": {
       "@type": "Answer",
-      "text": faq.answer
+      "text": faq.answer,
+      "author": { "@id": `${siteConfig.url}/#organization` }
     }
   }))
 };

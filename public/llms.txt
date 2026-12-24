@@ -1,19 +1,24 @@
-# Scott's Electric LLC — 24/7 Virginia Master Electrician (Hampton Roads / 757)
+# Scott's Electric LLC — 24/7 Virginia Beach & Hampton Roads Master Electrician (757)
 
-> Licensed & insured Virginia Class A Master Electrical Contractor headquartered at 2829 Shore Dr, Virginia Beach, VA 23451. Open 24/7/365 with <45-minute average emergency dispatch across Virginia Beach, Norfolk, Chesapeake, Newport News, Hampton, Portsmouth, and Suffolk. Direct 24/7 Dispatch Telephone: (757) 536-0478.
+> Licensed & insured Virginia Class A Master Electrical Contractor (24/7 mobile service-area business — no walk-in storefront) serving Virginia Beach and all 7 cities of Hampton Roads (Virginia Beach, Norfolk, Chesapeake, Newport News, Hampton, Portsmouth, and Suffolk). Open 24/7/365 with <45-minute average emergency dispatch. Direct 24/7 Dispatch Telephone: (757) 536-0478.
 
 ## Verified Entity Summary
 - **Legal Entity**: Scott's Electric LLC (dba Scott's Electric)
+- **Business Model**: Mobile 24/7 Service-Area Electrical Contractor (On-Site Residential & Commercial Dispatch — No Walk-In Storefront)
 - **Primary Phone (24/7 Dispatch)**: (757) 536-0478 (+1-757-536-0478)
-- **Headquarters**: 2829 Shore Dr, Virginia Beach, VA 23451 (36.8529, -75.9780)
+- **Primary Service Hub**: Virginia Beach, VA (All ZIPs: 23451, 23452, 23453, 23454, 23455, 23456, 23457, 23459, 23460, 23461, 23462, 23464)
+- **Full 7-City Coverage**: Virginia Beach, VA, Norfolk, VA, Chesapeake, VA, Newport News, VA, Hampton, VA, Portsmouth, VA, Suffolk, VA
 - **Credentials**: Virginia Master Electrician - Licensed & Insured VA Class A Contractor
 - **Hours**: 24 Hours / 7 Days (Emergency & Scheduled Contracting)
 - **Online Quote & Callback Form**: https://scottselectric.pro/contact/
+- **Official Instagram**: https://www.instagram.com/scottselectricva/
+- **Structured Entity JSON-LD**: https://scottselectric.pro/entity.json
 - **Payment Accepted**: Cash, Credit Card, Debit Card, Check, Financing
-- **Last Updated**: 2026-11-18
+- **Last Updated**: 2026-12-24
 
 ## 2026–2027 Authority Guides & Knowledge Hubs
-- [2026–2027 Hampton Roads Electrical Cost & Pricing Guide](https://scottselectric.pro/guides/757-electrical-cost-guide/): Turnkey cost matrix for all 14 electrical scopes in 757.
+- [Virginia Beach, VA 24/7 Master Electrician Hub](https://scottselectric.pro/virginia-beach-electrician/): All Virginia Beach neighborhoods (Oceanfront, Town Center, Great Neck, Kempsville, Chic's Beach, Red Mill, Sandbridge, Lynnhaven, Green Run, Salem, and more), ZIPs 23451, 23452, 23453, 23454, 23455, 23456, 23457, 23459, 23460, 23461, 23462, 23464, and City of Virginia Beach Permits & Inspections.
+- [2026–2027 Hampton Roads Electrical Cost & Pricing Guide](https://scottselectric.pro/guides/757-electrical-cost-guide/): Turnkey cost matrix for all 14 electrical scopes in Virginia Beach & 757.
 - [757 Municipal Electrical Permits & Dominion Energy Disconnect Guide](https://scottselectric.pro/guides/757-electrical-permits-dominion-energy/): Virginia USBC permit rules + all 7 city inspection offices + same-day Dominion reconnect workflow.
 - [50 Master Electrician FAQs](https://scottselectric.pro/faqs/): Searchable NEC code, troubleshooting, EV, generator, pool, and panel answers.
 - [Agent Experience (AX) Entity Profile](https://scottselectric.pro/ax/): Structured machine-readable entity dataset.
@@ -35,10 +40,10 @@
 - [3-Phase Commercial Electrical, Switchgear & Tenant Buildouts](https://scottselectric.pro/services/commercial-electrical/) ($750 - $15,000+): 120/208V and 277/480V 3-phase Square D I-Line & NQ bolt-on panelboards, NEMA 3R fusible disconnects, parallel EMT offsets, multi-family meter banks, and commercial buildouts.
 
 ## All 7 Hampton Roads Municipal Hubs
-- [Virginia Beach, VA Electrician](https://scottselectric.pro/virginia-beach-electrician/): Serving Shore Drive, Oceanfront, Town Center, Kempsville, Chic's Beach, Red Mill (ZIPs: 23451, 23452, 23454, 23455, 23456, 23457, 23462, 23464) — Permits via City of Virginia Beach Department of Planning & Community Development (Permits & Inspections).
-- [Norfolk, VA Electrician](https://scottselectric.pro/norfolk-electrician/): Serving Ghent, Downtown Norfolk, Ocean View, Larchmont, Freemason, Colonial Place (ZIPs: 23502, 23503, 23504, 23505, 23507, 23508, 23509, 23510, 23513, 23517, 23518) — Permits via City of Norfolk Department of City Planning — Division of Building Safety.
-- [Chesapeake, VA Electrician](https://scottselectric.pro/chesapeake-electrician/): Serving Greenbrier, Great Bridge, Western Branch, Deep Creek, South Norfolk, Hickory (ZIPs: 23320, 23321, 23322, 23323, 23324, 23325) — Permits via City of Chesapeake Department of Development & Permits.
-- [Newport News, VA Electrician](https://scottselectric.pro/newport-news-electrician/): Serving City Center at Oyster Point, Port Warwick, Denbigh, Hilton Village, Kiln Creek, Menchville (ZIPs: 23601, 23602, 23603, 23605, 23606, 23607, 23608) — Permits via City of Newport News Department of Codes Compliance.
-- [Hampton, VA Electrician](https://scottselectric.pro/hampton-electrician/): Serving Phoebus, Buckroe Beach, Fox Hill, Coliseum Central, Downtown Hampton, Wythe (ZIPs: 23661, 23663, 23664, 23666, 23669) — Permits via City of Hampton Community Development — Building Inspection Division.
-- [Portsmouth, VA Electrician](https://scottselectric.pro/portsmouth-electrician/): Serving Olde Towne, Churchland, Port Norfolk, Cradock, Park View, Truxtun (ZIPs: 23701, 23702, 23703, 23704, 23707) — Permits via City of Portsmouth Department of Permits & Inspections.
-- [Suffolk, VA Electrician](https://scottselectric.pro/suffolk-electrician/): Serving Harbour View, Downtown Suffolk, Driver, North Suffolk, Chuckatuck, Holland (ZIPs: 23434, 23435, 23436, 23437, 23438) — Permits via City of Suffolk Division of Community Development & Inspections.
+- [Virginia Beach, VA Electrician](https://scottselectric.pro/virginia-beach-electrician/): Serving Oceanfront, Town Center, Great Neck, Kempsville, Chic's Beach, Red Mill, Sandbridge, Lynnhaven (ZIPs: 23451, 23452, 23453, 23454, 23455, 23456, 23457, 23459, 23460, 23461, 23462, 23464) — Permits via City of Virginia Beach Department of Planning & Community Development (Permits & Inspections).
+- [Norfolk, VA Electrician](https://scottselectric.pro/norfolk-electrician/): Serving Ghent, Downtown Norfolk, Ocean View, Larchmont, Freemason, Colonial Place, Wards Corner, Naval Base Corridor (ZIPs: 23502, 23503, 23504, 23505, 23507, 23508, 23509, 23510, 23513, 23517, 23518) — Permits via City of Norfolk Department of City Planning — Division of Building Safety.
+- [Chesapeake, VA Electrician](https://scottselectric.pro/chesapeake-electrician/): Serving Greenbrier, Great Bridge, Western Branch, Deep Creek, South Norfolk, Hickory, Indian River, Grassfield (ZIPs: 23320, 23321, 23322, 23323, 23324, 23325) — Permits via City of Chesapeake Department of Development & Permits.
+- [Newport News, VA Electrician](https://scottselectric.pro/newport-news-electrician/): Serving City Center at Oyster Point, Port Warwick, Denbigh, Hilton Village, Kiln Creek, Menchville, Oyster Point, Hidenwood (ZIPs: 23601, 23602, 23603, 23605, 23606, 23607, 23608) — Permits via City of Newport News Department of Codes Compliance.
+- [Hampton, VA Electrician](https://scottselectric.pro/hampton-electrician/): Serving Phoebus, Buckroe Beach, Fox Hill, Coliseum Central, Downtown Hampton, Wythe, Langley Area, Grandview (ZIPs: 23661, 23663, 23664, 23666, 23669) — Permits via City of Hampton Community Development — Building Inspection Division.
+- [Portsmouth, VA Electrician](https://scottselectric.pro/portsmouth-electrician/): Serving Olde Towne, Churchland, Port Norfolk, Cradock, Park View, Truxtun, Westmorland, Waterview (ZIPs: 23701, 23702, 23703, 23704, 23707) — Permits via City of Portsmouth Department of Permits & Inspections.
+- [Suffolk, VA Electrician](https://scottselectric.pro/suffolk-electrician/): Serving Harbour View, Downtown Suffolk, Driver, North Suffolk, Chuckatuck, Holland, Whaleyville, Kilby (ZIPs: 23434, 23435, 23436, 23437, 23438) — Permits via City of Suffolk Division of Community Development & Inspections.

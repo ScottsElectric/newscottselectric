@@ -1,12 +1,12 @@
 # Scott's Electric LLC — 757 Master Electrician Coastal Motion & 2026–2027 SEO/AEO Web App (`scottselectric.pro`)
 
-Coastal Virginia Beach motion-engineered web application and 2026–2027 Local SEO / AEO / GEO authority architecture for **Scott's Electric LLC** — Licensed & Insured Virginia Master Electrician (VA Class A Contractor) headquartered at `2829 Shore Dr, Virginia Beach, VA 23451`, serving all 7 cities of Hampton Roads (`757`).
+Coastal Virginia Beach motion-engineered web application and 2026–2027 Local SEO / AEO / GEO authority architecture for **Scott's Electric LLC** — Licensed & Insured Virginia Master Electrician (VA Class A Contractor), 24/7 mobile service-area contractor serving Virginia Beach and all 7 cities of Hampton Roads (`757`). Direct Dispatch: `(757) 536-0478`.
 
 ## Core Architecture & Capabilities
 - **Phone-First 24/7 Dispatch (`(757) 536-0478`)**: Direct `tel:7575360478` conversion hierarchy paired with Netlify-backed `quote-request` and `popup` callback forms (zero `mailto:` friction).
 - **Coastal Virginia Beach Motion Engine (`CoastalScrollEngine.jsx`)**:
   - Synchronized **GSAP `ScrollTrigger` + `Lenis`** smooth scroll loop with sunlit Coastal Sand (`#FBF8F3`), Dune (`#F2ECE1`), and Deep Chesapeake Navy (`#0A1929`) surfaces (`Plus Jakarta Sans` + `Instrument Serif` Italic + `JetBrains Mono`).
-  - **Sunlit Shore Drive Hero (`HiggsfieldHeroStage.jsx`)**, **Pinned 6-Card Stacked Scope Deck + Pinned 10-Frame Horizontal Film-Track (`ParallaxMotionReel.jsx`)**, and **Disjoint Field Archive (`MotionVaultGallery.jsx`)** utilizing **61 vision-verified jobsite WebP photos** + `crawlspace_raceway.mp4` (`38/38` unique rendered `<img>` elements on `/`).
+  - **Coastal Virginia Beach Hero (`HiggsfieldHeroStage.jsx`)**, **Pinned 6-Card Stacked Scope Deck + Pinned 10-Frame Horizontal Film-Track (`ParallaxMotionReel.jsx`)**, and **Disjoint Field Archive (`MotionVaultGallery.jsx`)** utilizing **61 vision-verified jobsite WebP photos** + `crawlspace_raceway.mp4` (`38/38` unique rendered `<img>` elements on `/`).
 - **Client-Side NEC Article 220.82 Load Calculator (`InteractiveQuoteCalculator.jsx`)**: Computes dwelling demand in Amps @ 240V and kVA alongside real 2026–2027 turnkey 757 cost ranges.
 - **2026–2027 Local SEO, AEO (Answer Engine) & GEO (Generative Engine) Coverage**:
   - **31 Canonical Indexed Pages** (+ custom `noindex` `404.html`):

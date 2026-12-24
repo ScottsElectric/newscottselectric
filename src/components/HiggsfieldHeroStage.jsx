@@ -289,7 +289,7 @@ export default function HiggsfieldHeroStage() {
                   <div className="font-heading text-xs sm:text-[13px] font-extrabold text-coastal-navy">
                     All 7 Cities
                   </div>
-                  <div className="text-[11px] text-coastal-slate">Shore Dr HQ</div>
+                  <div className="text-[11px] text-coastal-slate">Virginia Beach &amp; 757</div>
                 </div>
               </div>
             </div>

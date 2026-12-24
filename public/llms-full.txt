@@ -1,11 +1,13 @@
 # Scott's Electric LLC — Exhaustive 2026–2027 Knowledge Corpus (llms-full.txt)
 
 Canonical Website: https://scottselectric.pro/
-Entity Type: Licensed Virginia Master Electrician & VA Class A Electrical Contractor
-Headquarters: 2829 Shore Dr, Virginia Beach, VA 23451
+Entity Type: Licensed Virginia Master Electrician & VA Class A Electrical Contractor (Mobile 24/7 Service-Area Business)
+Primary Service Area: Virginia Beach, VA & All 7 Cities of Hampton Roads (Virginia Beach, Norfolk, Chesapeake, Newport News, Hampton, Portsmouth, Suffolk)
 24/7 Emergency & Scheduling Telephone: (757) 536-0478 (+1-757-536-0478)
 Online Quote & Scheduling Intake: https://scottselectric.pro/contact/
-Last Verified: 2026-11-18
+Official Instagram: https://www.instagram.com/scottselectricva/
+Machine-Readable Entity JSON-LD: https://scottselectric.pro/entity.json
+Last Verified: 2026-12-24
 
 ---
 
@@ -88,9 +90,9 @@ Last Verified: 2026-11-18
 ### Virginia Beach, Virginia
 - **City Hub URL**: https://scottselectric.pro/virginia-beach-electrician/
 - **Permitting & Inspection Authority**: City of Virginia Beach Department of Planning & Community Development (Permits & Inspections)
-- **Postal ZIP Codes Covered**: 23451, 23452, 23454, 23455, 23456, 23457, 23462, 23464
+- **Postal ZIP Codes Covered**: 23451, 23452, 23453, 23454, 23455, 23456, 23457, 23459, 23460, 23461, 23462, 23464
 - **Coordinates**: 36.8529, -75.978
-- **Neighborhoods Served**: Shore Drive, Oceanfront, Town Center, Kempsville, Chic's Beach, Red Mill, Great Neck, Princess Anne, Sandbridge, Bayside, Lynnhaven, Hilltop, Alanton, Shadowlawn, Thoroughgood
+- **Neighborhoods Served**: Oceanfront, Town Center, Great Neck, Kempsville, Chic's Beach, Red Mill, Sandbridge, Lynnhaven, Green Run, Salem, Rosemont, Princess Anne, Bayside, Hilltop, Alanton, Shadowlawn, Thoroughgood, Pembroke, Pungo, Larkspur, Broad Bay
 
 ### Norfolk, Virginia
 - **City Hub URL**: https://scottselectric.pro/norfolk-electrician/
