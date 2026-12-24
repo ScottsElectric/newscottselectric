@@ -58,32 +58,42 @@ export default function LeadPopup() {
     }
 
     let autoTimer = null;
+    let openedByEngagement = false;
+    const isDesktop = window.innerWidth >= 1024;
+    const mountTime = Date.now();
 
-    const scheduleAutoOpen = (delayMs) => {
-      if (disableFunnel || isWebdriver || alreadyShown) return;
-      clearTimeout(autoTimer);
-      autoTimer = setTimeout(() => {
-        try {
-          sessionStorage.setItem(FUNNEL_SESSION_KEY, '1');
-        } catch (_) {
-          // ignore storage restrictions
-        }
-        setIsOpen(true);
-      }, delayMs);
+    const triggerOnce = () => {
+      if (disableFunnel || isWebdriver || alreadyShown || openedByEngagement) return;
+      openedByEngagement = true;
+      try {
+        sessionStorage.setItem(FUNNEL_SESSION_KEY, '1');
+      } catch (_) {
+        // ignore storage restrictions
+      }
+      setIsOpen(true);
     };
 
-    const onIntroComplete = () => scheduleAutoOpen(650);
-    window.addEventListener('coastal-intro-complete', onIntroComplete);
+    // Google SEO Page Experience compliant: never block initial above-the-fold load.
+    // Open only after meaningful scroll engagement (or 25s dwell on desktop).
+    const onScrollEngagement = () => {
+      if (disableFunnel || isWebdriver || alreadyShown || openedByEngagement) return;
+      const docHeight = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      const scrollRatio = window.scrollY / docHeight;
+      const elapsed = Date.now() - mountTime;
+      const minRatio = isDesktop ? 0.45 : 0.55;
+      const minElapsed = isDesktop ? 8000 : 15000;
+      if (scrollRatio >= minRatio && elapsed >= minElapsed) {
+        triggerOnce();
+      }
+    };
 
-    // If intro already finished (e.g. mobile or subpage), schedule immediately without race
-    if (window.__coastalIntroDone) {
-      scheduleAutoOpen(750);
+    window.addEventListener('scroll', onScrollEngagement, { passive: true });
+
+    if (isDesktop && !disableFunnel && !isWebdriver && !alreadyShown) {
+      autoTimer = setTimeout(() => {
+        triggerOnce();
+      }, 25000);
     }
-
-    // Fallback only if neither intro event nor flag has scheduled it yet
-    const fallbackTimer = setTimeout(() => {
-      if (!autoTimer) scheduleAutoOpen(2800);
-    }, 250);
 
     const onEsc = (e) => {
       if (e.key === 'Escape') setIsOpen(false);
@@ -92,9 +102,8 @@ export default function LeadPopup() {
 
     return () => {
       clearTimeout(autoTimer);
-      clearTimeout(fallbackTimer);
       window.removeEventListener('open-callback-modal', openHandler);
-      window.removeEventListener('coastal-intro-complete', onIntroComplete);
+      window.removeEventListener('scroll', onScrollEngagement);
       window.removeEventListener('keydown', onEsc);
     };
   }, []);
@@ -130,7 +139,7 @@ export default function LeadPopup() {
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="relative w-full max-w-lg rounded-[2rem] overflow-hidden bg-[#FCFBF8] text-coastal-navy border border-coastal-navy/15 shadow-[0_36px_90px_-18px_rgba(4,12,24,0.72)] text-left max-h-[92vh] overflow-y-auto animate-modal-card"
+        className="relative w-full max-w-lg rounded-[2rem] overflow-hidden bg-[#FCFBF8] text-coastal-navy border border-coastal-navy/15 shadow-[0_36px_90px_-18px_rgba(4,12,24,0.72)] text-left max-h-[90dvh] overflow-y-auto animate-modal-card"
       >
         {/* Top Chesapeake Navy Header Strip */}
         <div className="bg-coastal-navy text-white px-6 pt-6 pb-5 relative">
@@ -290,7 +299,7 @@ export default function LeadPopup() {
                 <button
                   type="button"
                   onClick={() => setIsOpen(false)}
-                  className="w-full text-center text-xs font-semibold text-coastal-slate hover:text-coastal-navy pt-0.5"
+                  className="w-full text-center text-xs font-semibold text-coastal-slate hover:text-coastal-navy min-h-[44px] py-2"
                 >
                   No thanks — just browsing the site
                 </button>

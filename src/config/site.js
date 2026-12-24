@@ -13,7 +13,11 @@ export const siteConfig = {
   currenciesAccepted: "USD",
   paymentAccepted: "Cash, Credit Card, Debit Card, Check, Financing",
   foundingDate: "2012",
-  lastUpdated: "2026-11-18",
+  lastUpdated: "2026-12-24",
+  instagram: "https://www.instagram.com/scottselectricva/",
+  sameAs: [
+    "https://www.instagram.com/scottselectricva/"
+  ],
   logo: "https://scottselectric.pro/assets/images/scotts_electric_logo.png",
   logoTransparent: "https://scottselectric.pro/assets/images/scotts_electric_logo_transparent.png",
   heroImage: "https://scottselectric.pro/assets/images/real/panels/img_4022.webp",
@@ -25,14 +29,13 @@ export const siteConfig = {
       closes: "23:59"
     }
   ],
-  hqAddress: {
-    streetAddress: "2829 Shore Dr",
+  // Service-Area Business (SAB) — mobile 24/7 electrical contractor serving Virginia Beach & all 7 cities of Hampton Roads (no physical storefront street address)
+  primaryLocation: {
     addressLocality: "Virginia Beach",
     addressRegion: "VA",
-    postalCode: "23451",
     addressCountry: "US"
   },
-  hqGeo: {
+  primaryGeo: {
     latitude: 36.8529,
     longitude: -75.9780
   },
@@ -40,15 +43,17 @@ export const siteConfig = {
     {
       name: "Virginia Beach",
       slug: "/virginia-beach-electrician/",
+      wikidata: "https://www.wikidata.org/wiki/Q49259",
       postalCode: "23451",
       permitOffice: "City of Virginia Beach Department of Planning & Community Development (Permits & Inspections)",
-      zipCodes: ["23451", "23452", "23454", "23455", "23456", "23457", "23462", "23464"],
+      zipCodes: ["23451", "23452", "23453", "23454", "23455", "23456", "23457", "23459", "23460", "23461", "23462", "23464"],
       geo: { latitude: 36.8529, longitude: -75.9780 },
-      neighborhoods: ["Shore Drive", "Oceanfront", "Town Center", "Kempsville", "Chic's Beach", "Red Mill", "Great Neck", "Princess Anne", "Sandbridge", "Bayside", "Lynnhaven", "Hilltop", "Alanton", "Shadowlawn", "Thoroughgood"]
+      neighborhoods: ["Oceanfront", "Town Center", "Great Neck", "Kempsville", "Chic's Beach", "Red Mill", "Sandbridge", "Lynnhaven", "Green Run", "Salem", "Rosemont", "Princess Anne", "Bayside", "Hilltop", "Alanton", "Shadowlawn", "Thoroughgood", "Pembroke", "Pungo", "Larkspur", "Broad Bay"]
     },
     {
       name: "Norfolk",
       slug: "/norfolk-electrician/",
+      wikidata: "https://www.wikidata.org/wiki/Q49231",
       postalCode: "23510",
       permitOffice: "City of Norfolk Department of City Planning — Division of Building Safety",
       zipCodes: ["23502", "23503", "23504", "23505", "23507", "23508", "23509", "23510", "23513", "23517", "23518"],
@@ -58,6 +63,7 @@ export const siteConfig = {
     {
       name: "Chesapeake",
       slug: "/chesapeake-electrician/",
+      wikidata: "https://www.wikidata.org/wiki/Q49225",
       postalCode: "23320",
       permitOffice: "City of Chesapeake Department of Development & Permits",
       zipCodes: ["23320", "23321", "23322", "23323", "23324", "23325"],
@@ -67,6 +73,7 @@ export const siteConfig = {
     {
       name: "Newport News",
       slug: "/newport-news-electrician/",
+      wikidata: "https://www.wikidata.org/wiki/Q49239",
       postalCode: "23601",
       permitOffice: "City of Newport News Department of Codes Compliance",
       zipCodes: ["23601", "23602", "23603", "23605", "23606", "23607", "23608"],
@@ -76,6 +83,7 @@ export const siteConfig = {
     {
       name: "Hampton",
       slug: "/hampton-electrician/",
+      wikidata: "https://www.wikidata.org/wiki/Q49229",
       postalCode: "23666",
       permitOffice: "City of Hampton Community Development — Building Inspection Division",
       zipCodes: ["23661", "23663", "23664", "23666", "23669"],
@@ -85,6 +93,7 @@ export const siteConfig = {
     {
       name: "Portsmouth",
       slug: "/portsmouth-electrician/",
+      wikidata: "https://www.wikidata.org/wiki/Q49246",
       postalCode: "23701",
       permitOffice: "City of Portsmouth Department of Permits & Inspections",
       zipCodes: ["23701", "23702", "23703", "23704", "23707"],
@@ -94,6 +103,7 @@ export const siteConfig = {
     {
       name: "Suffolk",
       slug: "/suffolk-electrician/",
+      wikidata: "https://www.wikidata.org/wiki/Q49255",
       postalCode: "23434",
       permitOffice: "City of Suffolk Division of Community Development & Inspections",
       zipCodes: ["23434", "23435", "23436", "23437", "23438"],
@@ -217,16 +227,37 @@ export const siteConfig = {
 
 export function getBusinessSchema(cityName = "Hampton Roads") {
   const currentArea = siteConfig.serviceAreas.find(a => a.name.toLowerCase() === cityName.toLowerCase());
-  const geo = currentArea ? currentArea.geo : siteConfig.hqGeo;
-  const postalCode = currentArea ? currentArea.postalCode : siteConfig.hqAddress.postalCode;
-  const city = currentArea ? currentArea.name : siteConfig.hqAddress.addressLocality;
+  const geo = currentArea ? currentArea.geo : siteConfig.primaryGeo;
+  const city = currentArea ? currentArea.name : siteConfig.primaryLocation.addressLocality;
+
+  const baseAreaServed = siteConfig.serviceAreas.map(area => ({
+    "@type": "City",
+    "name": `${area.name}, VA`,
+    "postalCode": area.zipCodes,
+    "sameAs": [
+      `https://en.wikipedia.org/wiki/${area.name.replace(/ /g, '_')},_Virginia`,
+      ...(area.wikidata ? [area.wikidata] : [])
+    ]
+  }));
+
+  const localNeighborhoods = currentArea
+    ? currentArea.neighborhoods.map(n => ({
+        "@type": "Place",
+        "name": `${n}, ${currentArea.name}, VA`
+      }))
+    : [];
 
   return {
     "@type": ["Electrician", "HomeAndConstructionBusiness", "LocalBusiness"],
     "@id": `${siteConfig.url}/#organization`,
+    "additionalType": [
+      "https://en.wikipedia.org/wiki/Electrician",
+      "https://www.wikidata.org/wiki/Q165029"
+    ],
     "name": siteConfig.name,
     "legalName": siteConfig.legalName,
     "url": `${siteConfig.url}/`,
+    "sameAs": siteConfig.sameAs,
     "foundingDate": siteConfig.foundingDate,
     "logo": {
       "@type": "ImageObject",
@@ -234,7 +265,7 @@ export function getBusinessSchema(cityName = "Hampton Roads") {
       "url": siteConfig.logoTransparent,
       "width": 512,
       "height": 512,
-      "caption": "Scott's Electric LLC — Hampton Roads Master Electrician Emblem"
+      "caption": "Scott's Electric LLC — Virginia Beach & Hampton Roads Master Electrician Emblem"
     },
     "image": [
       siteConfig.heroImage,
@@ -244,7 +275,7 @@ export function getBusinessSchema(cityName = "Hampton Roads") {
     "priceRange": siteConfig.priceRange,
     "currenciesAccepted": siteConfig.currenciesAccepted,
     "paymentAccepted": siteConfig.paymentAccepted,
-    "slogan": "24/7 Licensed Virginia Master Electricians Serving All 7 Cities of 757",
+    "slogan": "24/7 Licensed Virginia Master Electricians Serving Virginia Beach & All 7 Cities of 757",
     "hasCredential": {
       "@type": "EducationalOccupationalCredential",
       "credentialCategory": "license",
@@ -255,7 +286,7 @@ export function getBusinessSchema(cityName = "Hampton Roads") {
         "@type": "ContactPoint",
         "telephone": siteConfig.phoneE164,
         "contactType": "emergency",
-        "areaServed": "US-VA",
+        "areaServed": ["US-VA", "Virginia Beach", "Norfolk", "Chesapeake", "Newport News", "Hampton", "Portsmouth", "Suffolk"],
         "availableLanguage": ["English"],
         "hoursAvailable": {
           "@type": "OpeningHoursSpecification",
@@ -268,17 +299,48 @@ export function getBusinessSchema(cityName = "Hampton Roads") {
         "@type": "ContactPoint",
         "telephone": siteConfig.phoneE164,
         "contactType": "customer service",
-        "areaServed": "US-VA",
+        "areaServed": ["US-VA", "Virginia Beach", "Norfolk", "Chesapeake", "Newport News", "Hampton", "Portsmouth", "Suffolk"],
         "availableLanguage": ["English"]
       }
     ],
-    "description": `Licensed & insured Virginia Master Electrician serving ${cityName} and all 7 cities of Hampton Roads (757). Specializing in 24/7 emergency repairs, 200A/400A panel upgrades, Level 2 EV chargers, NEC 680 pool subpanels, historic home rewiring, standby generators, and 3-phase commercial electrical.`,
+    "potentialAction": [
+      {
+        "@type": "CommunicateAction",
+        "name": "Call 24/7 Emergency Electrician Dispatch",
+        "target": {
+          "@type": "EntryPoint",
+          "urlTemplate": `tel:${siteConfig.phoneE164}`,
+          "actionPlatform": [
+            "http://schema.org/DesktopWebPlatform",
+            "http://schema.org/MobileWebPlatform",
+            "http://schema.org/IOSPlatform",
+            "http://schema.org/AndroidPlatform"
+          ]
+        }
+      },
+      {
+        "@type": "ReserveAction",
+        "name": "Request Online Electrical Project Quote",
+        "target": {
+          "@type": "EntryPoint",
+          "urlTemplate": `${siteConfig.url}/contact/`,
+          "inLanguage": "en-US",
+          "actionPlatform": [
+            "http://schema.org/DesktopWebPlatform",
+            "http://schema.org/MobileWebPlatform"
+          ]
+        },
+        "result": {
+          "@type": "Reservation",
+          "name": "Master Electrician Estimate & Service Appointment"
+        }
+      }
+    ],
+    "description": `Licensed & insured Virginia Master Electrician (mobile 24/7 service-area electrical contractor) serving ${cityName}, Virginia Beach, and all 7 cities of Hampton Roads (757). Specializing in 24/7 emergency repairs, 200A/400A panel upgrades, Level 2 EV chargers, NEC 680 pool subpanels, historic home rewiring, standby generators, and 3-phase commercial electrical. Call (757) 536-0478.`,
     "address": {
       "@type": "PostalAddress",
-      "streetAddress": siteConfig.hqAddress.streetAddress,
       "addressLocality": city,
       "addressRegion": "VA",
-      "postalCode": postalCode,
       "addressCountry": "US"
     },
     "geo": {
@@ -290,21 +352,24 @@ export function getBusinessSchema(cityName = "Hampton Roads") {
       "@type": "GeoCircle",
       "geoMidpoint": {
         "@type": "GeoCoordinates",
-        "latitude": siteConfig.hqGeo.latitude,
-        "longitude": siteConfig.hqGeo.longitude
+        "latitude": siteConfig.primaryGeo.latitude,
+        "longitude": siteConfig.primaryGeo.longitude
       },
       "geoRadius": "85000"
     },
-    "areaServed": siteConfig.serviceAreas.map(area => ({
-      "@type": "City",
-      "name": area.name,
-      "postalCode": area.zipCodes,
-      "sameAs": `https://en.wikipedia.org/wiki/${area.name.replace(/ /g, '_')},_Virginia`
-    })).concat([
+    "areaServed": baseAreaServed.concat(localNeighborhoods, [
       {
         "@type": "AdministrativeArea",
         "name": "Hampton Roads",
-        "sameAs": "https://en.wikipedia.org/wiki/Hampton_Roads"
+        "sameAs": [
+          "https://en.wikipedia.org/wiki/Hampton_Roads",
+          "https://www.wikidata.org/wiki/Q1054586"
+        ]
+      },
+      {
+        "@type": "State",
+        "name": "Virginia",
+        "sameAs": "https://en.wikipedia.org/wiki/Virginia"
       }
     ]),
     "openingHoursSpecification": siteConfig.hours.map(h => ({
@@ -315,7 +380,7 @@ export function getBusinessSchema(cityName = "Hampton Roads") {
     })),
     "hasOfferCatalog": {
       "@type": "OfferCatalog",
-      "name": "Hampton Roads Master Electrical Contracting Catalog",
+      "name": "Virginia Beach & Hampton Roads Master Electrical Contracting Catalog",
       "itemListElement": siteConfig.services.map(s => ({
         "@type": "Offer",
         "priceSpecification": {
@@ -334,6 +399,9 @@ export function getBusinessSchema(cityName = "Hampton Roads") {
       }))
     },
     "knowsAbout": [
+      "Virginia Beach Electrical Code & Municipal Permits (Permits & Inspections)",
+      "Dominion Energy Virginia Same-Day Meter Disconnect & White-Card Reconnects",
+      "Coastal Salt-Air NEMA 3R & NEMA 4X Corrosion-Resistant Electrical Gear",
       "National Electrical Code (NEC 2020 & NEC 2023)",
       "Virginia Uniform Statewide Building Code (USBC)",
       "NEC Article 220.82 Optional Dwelling Unit Load Calculations",

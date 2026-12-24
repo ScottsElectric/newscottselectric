@@ -58,15 +58,61 @@ const ogImg = `${siteConfig.url}${heroPhotoSrc}`;
 const areaMeta = siteConfig.serviceAreas.find(
   (a) => a.name.toLowerCase() === cityName.toLowerCase()
 );
+
+const cityKeywords = areaMeta
+  ? `electrician ${cityName} VA, 24/7 emergency electrician ${cityName}, ${cityName} panel upgrade 200A, EV charger installation ${cityName}, ${areaMeta.neighborhoods.slice(0, 6).map((n) => `${n} electrician`).join(', ')}, ${areaMeta.zipCodes.slice(0, 6).join(', ')}, Scott's Electric`
+  : `electrician ${cityName} VA, 24/7 emergency electrician ${cityName}, 200A panel upgrade ${cityName}, Scott's Electric`;
+
+const localCityServiceSchema = {
+  "@type": "Service",
+  "@id": `${fullUrl}#local-service`,
+  "url": fullUrl,
+  "name": `24/7 Licensed Master Electrician Services in ${cityName}, VA`,
+  "serviceType": `Residential & Commercial Electrical Contracting in ${cityName}, Virginia`,
+  "description": metaDescription,
+  "provider": { "@id": `${siteConfig.url}/#organization` },
+  "areaServed": areaMeta
+    ? [
+        {
+          "@type": "City",
+          "name": `${cityName}, VA`,
+          "postalCode": areaMeta.zipCodes,
+          "sameAs": [
+            `https://en.wikipedia.org/wiki/${cityName.replace(/ /g, '_')},_Virginia`,
+            ...(areaMeta.wikidata ? [areaMeta.wikidata] : [])
+          ]
+        },
+        ...areaMeta.neighborhoods.map((n) => ({
+          "@type": "Place",
+          "name": `${n}, ${cityName}, VA`
+        }))
+      ]
+    : [{ "@type": "City", "name": `${cityName}, VA` }],
+  "hasOfferCatalog": {
+    "@type": "OfferCatalog",
+    "name": `${cityName}, VA Electrical Services`,
+    "itemListElement": localScopes.map((scope) => ({
+      "@type": "Offer",
+      "itemOffered": {
+        "@type": "Service",
+        "name": `${scope.title} in ${cityName}, VA`,
+        "description": scope.desc,
+        "url": scope.href ? `${siteConfig.url}${scope.href}` : fullUrl
+      }
+    }))
+  }
+};
 ---
 
 <Layout
   title={pageTitle}
   description={metaDescription}
+  keywords={cityKeywords}
   ogImage={ogImg}
   cityName={cityName}
   serviceName={`24/7 Master Electrician in ${cityName}`}
   breadcrumbs={breadcrumbs}
+  customSchema={[localCityServiceSchema]}
 >
   <!-- Sunlit Coastal City Hero -->
   <section class="coastal-sand-surface py-14 lg:py-20 border-b border-coastal-navy/10 relative overflow-hidden">
