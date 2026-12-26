@@ -410,6 +410,24 @@
             "priceSpecification": {
               "@type": "PriceSpecification",
               "priceCurrency": "USD",
+              "description": "$99 - $350"
+            },
+            "itemOffered": {
+              "@type": "Service",
+              "@id": "https://scottselectric.pro/services/small-electrical-repairs-757/#service",
+              "name": "Same-Day Small Electrical Repairs",
+              "url": "https://scottselectric.pro/services/small-electrical-repairs-757/",
+              "description": "$99 same-day diagnostic dispatch and upfront flat-rate small electrical repairs across all 7 cities of 757: outlet & GFCI replacement, tripping breakers, light switches, dimmers, and ceiling fan troubleshooting.",
+              "provider": {
+                "@id": "https://scottselectric.pro/#organization"
+              }
+            }
+          },
+          {
+            "@type": "Offer",
+            "priceSpecification": {
+              "@type": "PriceSpecification",
+              "priceCurrency": "USD",
               "description": "$1,800 - $3,800"
             },
             "itemOffered": {

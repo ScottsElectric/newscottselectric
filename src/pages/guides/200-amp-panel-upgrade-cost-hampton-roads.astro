@@ -1,0 +1,329 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import AEODirectAnswer from '../../components/AEODirectAnswer.astro';
+import InteractiveQuoteCalculator from '../../components/InteractiveQuoteCalculator.jsx';
+import AEOFAQ from '../../components/AEOFAQ.astro';
+import { siteConfig } from '../../config/site.js';
+
+const fullUrl = `${siteConfig.url}/guides/200-amp-panel-upgrade-cost-hampton-roads/`;
+
+const breadcrumbs = [
+  { name: 'Home', url: `${siteConfig.url}/` },
+  { name: '757 Electrical Cost Guide', url: `${siteConfig.url}/guides/757-electrical-cost-guide/` },
+  { name: '200-Amp Panel Upgrade Cost in Hampton Roads', url: fullUrl }
+];
+
+const panelCostTable = [
+  {
+    scope: '200A Breaker Box Swap (Healthy Existing 200A Meter & Feeder)',
+    range: '$1,800 – $2,500',
+    timeline: '4 – 6 Hours',
+    utility: 'City Permit (Meter Pull If Needed)',
+    includes: 'New 40/80-circuit Siemens, Square D, or Eaton solid-copper-busbar panel, NEC 230.67 Type 2 SPD, circuit labeling'
+  },
+  {
+    scope: '100A / 150A → 200A Full Service Heavy-Up',
+    range: '$2,600 – $3,800',
+    timeline: '5 – 8 Hours (Same-Day)',
+    utility: 'City Permit + Dominion Cut/Reconnect',
+    includes: '200A ringless NEMA 3R meter base, 2/0 Cu or 4/0 Al SEU/riser mast, 200A copper-bus panel, 2x 8-ft ground rods, NEC 230.67 SPD'
+  },
+  {
+    scope: 'Federal Pacific (FPE), Zinsco or Pushmatic Replacement',
+    range: '$2,200 – $3,800',
+    timeline: '5 – 8 Hours (Same-Day)',
+    utility: 'City Permit + Insurance Documentation',
+    includes: 'Full removal of FPE Stab-Lok, Zinsco, or Pushmatic enclosure, modern 200A copper-bus load center, new breakers, underwriting sign-off letter'
+  },
+  {
+    scope: '60A / 100A Screw-In Fuse Box or Split-Bus Conversion',
+    range: '$2,600 – $4,200',
+    timeline: '6 – 8 Hours (Same-Day)',
+    utility: 'City Permit + Dominion Cut/Reconnect',
+    includes: 'Upgrade to single main-breaker 200A service, exterior emergency disconnect (NEC 230.85), modern grounding electrode system'
+  },
+  {
+    scope: '200A → 400A (Class 320) Dual-Panel Estate Heavy-Up',
+    range: '$3,900 – $7,500+',
+    timeline: '1 – 2 Days',
+    utility: 'City Permit + Dominion Engineering',
+    includes: 'Class 320/400A meter base, twin 200A main-breaker panels, parallel service feeders, full grounding & load balancing for EVs/pools/HVAC'
+  },
+  {
+    scope: 'Coastal NEMA 3R Exterior Panel & Salt-Corroded Meter Combo',
+    range: '$2,800 – $4,400',
+    timeline: '5 – 8 Hours (Same-Day)',
+    utility: 'City Permit + Dominion White Card',
+    includes: 'Weather-rated NEMA 3R outdoor load center, Schedule 80 PVC riser, stainless hardware, Noalox lug treatment for coastal salt air'
+  }
+];
+
+const dominionTimeline = [
+  {
+    step: '01',
+    window: '3–7 Days Prior',
+    title: 'NEC 220 Load Calc & City Permit Filing',
+    detail: 'We complete an NEC Article 220.82 load calculation, pull your municipal electrical permit (Virginia Beach, Norfolk, Chesapeake, Hampton, Newport News, Portsmouth, or Suffolk), and reserve the Dominion Energy disconnect work order.'
+  },
+  {
+    step: '02',
+    window: '7:30 – 8:30 AM',
+    title: 'Morning Dominion Energy Disconnect',
+    detail: 'Dominion Energy de-energizes the overhead drop or underground lateral (or authorizes meter pull under local protocol). Every branch circuit is tagged so refrigerators, HVAC, and bedrooms stay clearly mapped.'
+  },
+  {
+    step: '03',
+    window: '8:30 AM – 1:30 PM',
+    title: 'Panel, Meter Socket, Ground Rods & SPD',
+    detail: 'We mount the new 200A solid-copper-busbar panel, replace the meter base/riser if upgrading from 100A, drive two 8-foot copper ground rods, install the mandatory NEC 230.67 surge protector, and torque lugs to NEC 110.14(D) specs.'
+  },
+  {
+    step: '04',
+    window: '1:30 – 5:00 PM',
+    title: 'City Inspection White Card & Re-Energize',
+    detail: 'The municipal electrical inspector signs off and transmits the utility release ("white card") to Dominion Energy. Dominion restores service the same afternoon while we verify 120/240V balance across every circuit.'
+  }
+];
+
+const panelFaqs = [
+  {
+    question: "How much does a 200-amp electrical panel upgrade cost in Hampton Roads in 2026?",
+    answer: "In 2026 across Virginia Beach, Norfolk, Chesapeake, Hampton, Newport News, Portsmouth, and Suffolk, a turnkey 200-amp electrical panel upgrade costs $1,800 to $3,800. A straight indoor 200A panel swap (reusing a healthy 200A meter base and feeder) runs $1,800 to $2,500, while a full 100A-to-200A service heavy-up with a new 200A meter socket, riser/cable, dual ground rods, NEC 230.67 surge protector, city permit, and Dominion Energy reconnect runs $2,600 to $3,800."
+  },
+  {
+    question: "How much does it cost to upgrade from a 200-amp panel to a 400-amp service in 757?",
+    answer: "Upgrading from 200A to a 400A (Class 320) dual-panel electrical service in Hampton Roads costs $3,900 to $7,500+ depending on underground trenching or overhead mast work and Dominion Energy engineering requirements. Class 320 service installs twin 200A main-breaker panels to support large homes with dual EV chargers, electric tankless water heaters, dual heat pumps, and heated pools."
+  },
+  {
+    question: "How much does it cost to replace a Federal Pacific (FPE), Zinsco, or Pushmatic panel?",
+    answer: "Replacing a Federal Pacific Electric (Stab-Lok), Zinsco, or Pushmatic breaker panel in Hampton Roads typically runs $2,200 to $3,800 turnkey depending on whether the exterior meter base and service entrance conductors also need upgrading to 200A. We provide municipal inspection sign-off and documentation required by homeowners insurance underwriters."
+  },
+  {
+    question: "How long is my power off during a Dominion Energy panel upgrade?",
+    answer: "For a standard single-day 200A panel upgrade, household power is typically off for 4 to 6 hours during the workday—from morning disconnect until afternoon inspection release and Dominion Energy reconnection. Refrigerators and freezers kept closed stay cold throughout the swap."
+  },
+  {
+    question: "Do I need a city electrical permit to replace a breaker box in Hampton Roads?",
+    answer: "Yes. Every municipality in the 757—Virginia Beach, Norfolk, Chesapeake, Newport News, Hampton, Portsmouth, and Suffolk—requires a Virginia USBC electrical permit and inspection for any main panel replacement or service amperage upgrade. Dominion Energy will not permanently re-seal or re-energize an upgraded meter socket without municipal inspection approval."
+  },
+  {
+    question: "Does a 200A panel upgrade include whole-home surge protection and new ground rods?",
+    answer: "Yes. Under current Virginia USBC and NEC 230.67 / NEC 250.53 enforcement, Scott's Electric includes a UL 1449 Type 1 or Type 2 whole-home Surge Protective Device (SPD), two 8-foot copper-clad ground rods spaced at least 6 feet apart, and cold-water/intersystem bonding on full 200A service heavy-ups."
+  },
+  {
+    question: "What causes one 200A panel upgrade to cost $2,400 and another to cost $3,800?",
+    answer: "Price differences come down to scope: whether the exterior meter socket and weatherhead/underground lateral are already 200A-rated or must be replaced, whether coastal salt exposure requires NEMA 3R outdoor gear and Schedule 80 PVC conduit, panel relocation/clearance fixes (NEC 110.26), and how many existing circuits require AFCI/GFCI breaker upgrades."
+  }
+];
+
+const articleSchema = {
+  "@type": "Article",
+  "@id": `${fullUrl}#article`,
+  "headline": "200-Amp Electrical Panel Upgrade Cost in Hampton Roads (2026 Breakdown)",
+  "description": "2026 turnkey pricing for 100A-to-200A panel upgrades, 200A-to-400A Class 320 heavy-ups, and Federal Pacific/Zinsco/Pushmatic replacements across Virginia Beach, Norfolk, Chesapeake, Hampton, Newport News, Portsmouth, and Suffolk.",
+  "image": `${siteConfig.url}/assets/images/real/panels/img_4022.webp`,
+  "datePublished": "2026-12-26",
+  "dateModified": siteConfig.lastUpdated,
+  "author": { "@id": `${siteConfig.url}/#organization` },
+  "publisher": { "@id": `${siteConfig.url}/#organization` },
+  "mainEntityOfPage": fullUrl,
+  "about": [
+    "200 Amp Panel Upgrade Cost Hampton Roads",
+    "100A to 200A Heavy-Up Price Virginia Beach",
+    "400 Amp Class 320 Electrical Service Cost 757",
+    "Federal Pacific and Zinsco Panel Replacement Cost Norfolk",
+    "Dominion Energy Disconnect and Reconnect Timeline"
+  ]
+};
+---
+
+<Layout
+  title="200-Amp Panel Upgrade Cost Hampton Roads | Scott's Electric"
+  description="2026 Hampton Roads 200A panel upgrade costs ($1,800–$3,800), 400A heavy-ups, FPE/Zinsco replacements, Dominion reconnects & 757 permits. (757) 536-0478."
+  keywords="200 amp panel upgrade cost Hampton Roads, how much to upgrade electric panel, 200 amp panel upgrade near me, 100 amp to 200 amp upgrade cost Virginia Beach, 400 amp panel upgrade cost 757, Federal Pacific panel replacement cost Norfolk, Dominion Energy panel upgrade permit"
+  ogImage={`${siteConfig.url}/assets/images/real/panels/img_4022.webp`}
+  breadcrumbs={breadcrumbs}
+  customSchema={[articleSchema]}
+>
+  <section class="coastal-sand-surface py-14 lg:py-20 border-b border-coastal-navy/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-4xl space-y-5">
+        <span class="font-mono text-[11px] font-bold text-teal-700 bg-teal-600/10 px-3.5 py-1.5 rounded-full border border-teal-600/20 uppercase tracking-widest inline-block">
+          2026 HAMPTON ROADS PANEL BENCHMARK • UPDATED {siteConfig.lastUpdated}
+        </span>
+        <h1 class="font-heading text-3xl sm:text-5xl lg:text-6xl font-extrabold text-coastal-navy leading-[1.06]">
+          200-Amp Electrical Panel Upgrade{' '}
+          <span class="font-editorial text-[1.12em] font-normal text-teal-700">
+            Cost in Hampton Roads
+          </span>
+        </h1>
+        <p class="text-sm sm:text-lg text-coastal-slate leading-relaxed speakable">
+          Written by licensed Virginia Master Electricians at Scott's Electric LLC. Review exact 2026 turnkey costs for 100A-to-200A heavy-ups, 200A-to-400A Class 320 upgrades, and Federal Pacific, Zinsco, or Pushmatic panel replacements—plus the same-day Dominion Energy disconnect timeline and permit rules across all 7 cities of 757.
+        </p>
+        <div class="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5">
+          <a href="tel:7575360478" class="cta-phone-beam inline-flex items-center justify-center bg-coastal-navy hover:bg-slate-800 text-white font-extrabold px-7 py-4 rounded-2xl text-sm shadow-coastal-elevated whitespace-nowrap">
+            Call for Panel Quote: (757) 536-0478
+          </a>
+          <a href="/services/electrical-panel-upgrades/" class="inline-flex items-center justify-center bg-white border border-coastal-navy/20 hover:border-teal-700 text-coastal-navy font-bold px-6 py-4 rounded-2xl text-sm whitespace-nowrap">
+            200A &amp; 400A Panel Service Specs →
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-8 coastal-ocean-surface">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <AEODirectAnswer
+        question="Direct Answer: How Much Does a 200-Amp Panel Upgrade Cost in Hampton Roads (2026)?"
+        summary="In 2026, a turnkey 200-amp electrical panel upgrade in Virginia Beach, Norfolk, Chesapeake, Hampton, Newport News, Portsmouth, and Suffolk costs $1,800 to $3,800 ($1,800–$2,500 for an indoor 200A box swap; $2,600–$3,800 for a full 100A-to-200A service heavy-up with a new meter base and riser). Upgrading from 200A to a 400A (Class 320) dual-panel service runs $3,900 to $7,500+, and replacing hazardous Federal Pacific, Zinsco, or Pushmatic panels runs $2,200 to $3,800 including city permits, NEC 230.67 surge protection, dual ground rods, and same-day Dominion Energy coordination."
+        facts={[
+          { label: "200A Indoor Panel Swap", value: "$1,800 – $2,500 Turnkey", highlight: true },
+          { label: "100A → 200A Heavy-Up", value: "$2,600 – $3,800 Complete", highlight: true },
+          { label: "200A → 400A (Class 320)", value: "$3,900 – $7,500+ Dual-Panel" },
+          { label: "FPE / Zinsco / Pushmatic", value: "$2,200 – $3,800 w/ Letter" },
+          { label: "Power Outage Window", value: "4 – 6 Hours (Same-Day)" },
+          { label: "24/7 Quote Line", value: "(757) 536-0478" }
+        ]}
+        cityName="Hampton Roads (757)"
+      />
+    </div>
+  </section>
+
+  <!-- 2026 Panel Upgrade Cost Matrix -->
+  <section class="py-16 coastal-dune-surface border-t border-coastal-navy/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+      <div class="max-w-3xl">
+        <span class="font-mono text-[11px] font-bold uppercase tracking-widest text-teal-700">
+          2026 TURNKEY PANEL UPGRADE PRICING MATRIX
+        </span>
+        <h2 class="font-heading text-2xl sm:text-4xl font-extrabold text-coastal-navy mt-2">
+          100A→200A, 400A &amp; Legacy Hazard{' '}
+          <span class="font-editorial text-[1.12em] font-normal text-amber-600">
+            Cost Breakdown
+          </span>
+        </h2>
+      </div>
+
+      <div class="overflow-x-auto rounded-3xl border border-coastal-navy/15 bg-white shadow-coastal-card">
+        <table class="w-full text-left border-collapse min-w-[760px]">
+          <thead>
+            <tr class="bg-coastal-navy text-white font-mono text-[11px] uppercase tracking-wider">
+              <th class="py-4 px-5">Panel Upgrade Scope</th>
+              <th class="py-4 px-5">2026 Turnkey Range</th>
+              <th class="py-4 px-5">Install Window</th>
+              <th class="py-4 px-5">Permit / Utility</th>
+              <th class="py-4 px-5">Materials &amp; Code Inclusions</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-coastal-navy/10 text-xs sm:text-sm text-coastal-slate">
+            {panelCostTable.map((row) => (
+              <tr class="hover:bg-coastal-sand/60 transition-colors">
+                <td class="py-4 px-5 font-bold text-coastal-navy">
+                  {row.scope}
+                </td>
+                <td class="py-4 px-5 font-mono font-extrabold text-teal-700 whitespace-nowrap">
+                  {row.range}
+                </td>
+                <td class="py-4 px-5 whitespace-nowrap font-medium text-coastal-navy">
+                  {row.timeline}
+                </td>
+                <td class="py-4 px-5 text-xs">
+                  {row.utility}
+                </td>
+                <td class="py-4 px-5 text-xs leading-relaxed">
+                  {row.includes}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Dominion Energy Same-Day Disconnect / Reconnect Timeline -->
+      <div class="sand-card rounded-3xl p-6 sm:p-10 space-y-8">
+        <div class="max-w-3xl">
+          <span class="font-mono text-[11px] font-bold uppercase tracking-widest text-teal-700">
+            DOMINION ENERGY VIRGINIA WORKFLOW
+          </span>
+          <h2 class="font-heading text-2xl sm:text-3xl font-extrabold text-coastal-navy mt-2">
+            Same-Day Utility Disconnect &amp; Reconnect Timeline
+          </h2>
+          <p class="text-xs sm:text-sm text-coastal-slate mt-2 leading-relaxed">
+            Most Hampton Roads homeowners worry a panel swap means days without AC or refrigeration. Here is how our licensed Master Electricians coordinate city permits and Dominion Energy so your home powers back on the same afternoon:
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          {dominionTimeline.map((item) => (
+            <div class="space-y-2 border-l-2 border-teal-600 pl-4">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-mono text-xs font-extrabold text-amber-700">STAGE {item.step}</span>
+                <span class="font-mono text-[10px] font-bold text-teal-700 bg-teal-600/10 px-2 py-0.5 rounded">{item.window}</span>
+              </div>
+              <h3 class="font-heading text-base font-bold text-coastal-navy">{item.title}</h3>
+              <p class="text-xs text-coastal-slate leading-relaxed">{item.detail}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <!-- Hampton Roads 7-City Permit Process -->
+      <div class="space-y-6">
+        <div class="max-w-3xl">
+          <span class="font-mono text-[11px] font-bold uppercase tracking-widest text-teal-700">
+            VIRGINIA USBC MUNICIPAL PERMITTING
+          </span>
+          <h2 class="font-heading text-2xl sm:text-3xl font-extrabold text-coastal-navy mt-2">
+            Hampton Roads City Electrical Permit Authorities
+          </h2>
+          <p class="text-xs sm:text-sm text-coastal-slate mt-2 leading-relaxed">
+            Scott's Electric LLC files your electrical permit, schedules the municipal inspector, and handles Dominion Energy white-card transmission in all 7 cities—no trips to City Hall required:
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          {siteConfig.serviceAreas.map((area) => (
+            <div class="bg-white rounded-2xl p-5 border border-coastal-navy/12 space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <h3 class="font-heading text-base font-extrabold text-coastal-navy">{area.name}, VA</h3>
+                <a href={area.slug} class="text-xs font-bold text-teal-700 hover:text-coastal-navy underline">
+                  City Hub →
+                </a>
+              </div>
+              <p class="text-xs text-coastal-slate leading-relaxed">{area.permitOffice}</p>
+              <p class="font-mono text-[10px] text-coastal-navy/70">ZIPs: {area.zipCodes.slice(0, 6).join(', ')}{area.zipCodes.length > 6 ? '…' : ''}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <!-- Prominent Internal CTAs -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5 pt-2">
+        <a href="/services/electrical-panel-upgrades/" class="sand-card p-6 rounded-3xl border border-teal-600/25 hover:border-teal-700 transition-colors space-y-2 block">
+          <span class="font-mono text-[10px] font-bold uppercase tracking-widest text-teal-700">PRIMARY SERVICE</span>
+          <h3 class="font-heading text-lg font-extrabold text-coastal-navy">200A &amp; 400A Electrical Panel Upgrades →</h3>
+          <p class="text-xs text-coastal-slate leading-relaxed">View NEC 408 copper-busbar specs, real Hampton Roads panel jobsite photos, and same-day scheduling.</p>
+        </a>
+        <a href="/guides/757-electrical-cost-guide/" class="sand-card p-6 rounded-3xl border border-coastal-navy/15 hover:border-teal-700 transition-colors space-y-2 block">
+          <span class="font-mono text-[10px] font-bold uppercase tracking-widest text-amber-700">COMPLETE PRICE TABLE</span>
+          <h3 class="font-heading text-lg font-extrabold text-coastal-navy">Full 757 Electrical Cost Guide →</h3>
+          <p class="text-xs text-coastal-slate leading-relaxed">Compare 200A panel upgrade pricing alongside EV chargers, standby generators, pool wiring, and small repairs.</p>
+        </a>
+        <a href="/guides/757-electrical-permits-dominion-energy/" class="sand-card p-6 rounded-3xl border border-coastal-navy/15 hover:border-teal-700 transition-colors space-y-2 block">
+          <span class="font-mono text-[10px] font-bold uppercase tracking-widest text-teal-700">UTILITY &amp; CODE GUIDE</span>
+          <h3 class="font-heading text-lg font-extrabold text-coastal-navy">757 Permits &amp; Dominion Disconnect Guide →</h3>
+          <p class="text-xs text-coastal-slate leading-relaxed">Step-by-step details on Virginia USBC inspections, meter bases, and emergency white-card restoration.</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section id="calculator" class="py-16 coastal-ocean-surface border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <InteractiveQuoteCalculator client:visible />
+    </div>
+  </section>
+
+  <AEOFAQ faqs={panelFaqs} title="200-Amp Panel Upgrade Cost & Dominion Permit FAQs" />
+</Layout>

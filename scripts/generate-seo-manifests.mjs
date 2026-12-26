@@ -24,6 +24,7 @@ const CANONICAL_ROUTES = [
   { path: '/', priority: '1.0', changefreq: 'weekly' },
   { path: '/services/', priority: '0.95', changefreq: 'weekly' },
   { path: '/services/emergency-electrician-757/', priority: '0.95', changefreq: 'weekly' },
+  { path: '/services/small-electrical-repairs-757/', priority: '0.93', changefreq: 'weekly' },
   { path: '/services/electrical-panel-upgrades/', priority: '0.95', changefreq: 'weekly' },
   { path: '/services/ev-charger-installation/', priority: '0.90', changefreq: 'weekly' },
   { path: '/services/whole-home-generators/', priority: '0.90', changefreq: 'weekly' },
@@ -38,6 +39,8 @@ const CANONICAL_ROUTES = [
   { path: '/services/smart-home-automation/', priority: '0.85', changefreq: 'monthly' },
   { path: '/services/commercial-electrical/', priority: '0.90', changefreq: 'weekly' },
   { path: '/guides/757-electrical-cost-guide/', priority: '0.92', changefreq: 'weekly' },
+  { path: '/guides/200-amp-panel-upgrade-cost-hampton-roads/', priority: '0.92', changefreq: 'weekly' },
+  { path: '/guides/whole-home-generator-vs-transfer-switch-757/', priority: '0.92', changefreq: 'weekly' },
   { path: '/guides/757-electrical-permits-dominion-energy/', priority: '0.90', changefreq: 'monthly' },
   { path: '/virginia-beach-electrician/', priority: '0.98', changefreq: 'weekly' },
   { path: '/norfolk-electrician/', priority: '0.92', changefreq: 'weekly' },
@@ -214,12 +217,14 @@ const llmsTxt = `# Scott's Electric LLC — 24/7 Virginia Beach & Hampton Roads 
 
 ## 2026–2027 Authority Guides & Knowledge Hubs
 - [Virginia Beach, VA 24/7 Master Electrician Hub](${BASE}/virginia-beach-electrician/): All Virginia Beach neighborhoods (${vbArea.neighborhoods.slice(0, 10).join(', ')}, and more), ZIPs ${vbArea.zipCodes.join(', ')}, and City of Virginia Beach Permits & Inspections.
-- [2026–2027 Hampton Roads Electrical Cost & Pricing Guide](${BASE}/guides/757-electrical-cost-guide/): Turnkey cost matrix for all 14 electrical scopes in Virginia Beach & 757.
+- [2026–2027 Hampton Roads Electrical Cost & Pricing Guide](${BASE}/guides/757-electrical-cost-guide/): Turnkey cost matrix for all 15 electrical scopes in Virginia Beach & 757.
+- [200-Amp Electrical Panel Upgrade Cost in Hampton Roads](${BASE}/guides/200-amp-panel-upgrade-cost-hampton-roads/): 2026 pricing for 100A→200A heavy-ups, 400A Class 320 upgrades, FPE/Zinsco replacements, and Dominion Energy disconnect timelines.
+- [Whole-Home Standby Generator vs. 50A Transfer Switch (757)](${BASE}/guides/whole-home-generator-vs-transfer-switch-757/): Hampton Roads hurricane backup comparison ($8,500–$16,000 standby vs $900–$1,800 interlock), load sizing, and permits.
 - [757 Municipal Electrical Permits & Dominion Energy Disconnect Guide](${BASE}/guides/757-electrical-permits-dominion-energy/): Virginia USBC permit rules + all 7 city inspection offices + same-day Dominion reconnect workflow.
 - [50 Master Electrician FAQs](${BASE}/faqs/): Searchable NEC code, troubleshooting, EV, generator, pool, and panel answers.
 - [Agent Experience (AX) Entity Profile](${BASE}/ax/): Structured machine-readable entity dataset.
 
-## All 14 Specialized Electrical Services
+## All 15 Specialized Electrical Services
 ${siteConfig.services.map((s) => `- [${s.name}](${s.url}) (${s.priceRange}): ${s.description}`).join('\n')}
 
 ## All 7 Hampton Roads Municipal Hubs
@@ -281,7 +286,7 @@ ${siteConfig.serviceAreas
 
 ---
 
-## 4. Complete 31-URL Canonical Site Directory
+## 4. Complete ${CANONICAL_ROUTES.length}-URL Canonical Site Directory
 
 ${CANONICAL_ROUTES.map((r) => `- ${BASE}${r.path}`).join('\n')}
 

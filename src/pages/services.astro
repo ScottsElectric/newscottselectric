@@ -9,7 +9,7 @@ const fullUrl = `${siteConfig.url}/services/`;
 
 const breadcrumbs = [
   { name: "Home", url: `${siteConfig.url}/` },
-  { name: "All 14 Electrical Services", url: fullUrl }
+  { name: "All 15 Electrical Services", url: fullUrl }
 ];
 
 const allServices = [
@@ -21,6 +21,15 @@ const allServices = [
     fx: "46% 52%",
     desc: "Under-45-minute 24/7 Master Electrician response across 757 for burning smells, arcing breakers, half-power neutral faults, and storm outages.",
     link: "/services/emergency-electrician-757/"
+  },
+  {
+    title: "Same-Day Small Electrical Repairs",
+    price: "$99 – $350",
+    img: "/assets/images/real/switches/img_2677.webp",
+    alt: "Three Eaton Decora rocker switches mounted cleanly inside a recessed three-gang residential wall box",
+    fx: "47% 47%",
+    desc: "$99 same-day diagnostic dispatch and upfront flat-rate repairs for dead outlets, GFCI replacements, tripping breakers, dimmers, and ceiling fans.",
+    link: "/services/small-electrical-repairs-757/"
   },
   {
     title: "200A & 400A Electrical Panel Upgrades",
@@ -153,7 +162,7 @@ const serviceShowcasePhotos = [
 const itemListSchema = {
   '@type': 'ItemList',
   '@id': `${fullUrl}#service-list`,
-  name: '14 Master Electrical Contracting Services in Hampton Roads (757)',
+  name: '15 Master Electrical Contracting Services in Hampton Roads (757)',
   numberOfItems: allServices.length,
   itemListElement: allServices.map((s, idx) => ({
     '@type': 'ListItem',
@@ -165,15 +174,15 @@ const itemListSchema = {
 ---
 
 <Layout
-  title="All 14 Electrical Services: 200A Panels, EV Chargers, Pools, Generators & 3-Phase in 757 | Scott's Electric"
-  description="Complete catalog of 14 residential, 3-phase commercial & 24/7 emergency electrical services across Virginia Beach, Norfolk, Chesapeake & all 7 cities of 757. Call (757) 536-0478."
+  title="All 15 Electrical Services: Panels, Small Repairs, EV Chargers & Generators in 757 | Scott's Electric"
+  description="Complete catalog of 15 residential, 3-phase commercial, same-day small repair & 24/7 emergency electrical services across all 7 cities of 757. Call (757) 536-0478."
   breadcrumbs={breadcrumbs}
   customSchema={[itemListSchema]}
 >
   <section class="coastal-sand-surface py-14 lg:py-20 border-b border-coastal-navy/10">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
       <span class="inline-block font-mono text-[11px] font-bold text-teal-700 bg-teal-600/10 px-3.5 py-1.5 rounded-full border border-teal-600/20 uppercase tracking-widest">
-        14 Specialized Scopes • VA Class A Master Contractor • 24/7 Dispatch
+        15 Specialized Scopes • VA Class A Master Contractor • 24/7 Dispatch
       </span>
       <h1 class="font-heading text-3xl sm:text-5xl lg:text-6xl font-extrabold text-coastal-navy mt-4 leading-[1.06] max-w-5xl mx-auto">
         Complete Residential, Coastal &amp;{' '}
@@ -192,8 +201,11 @@ const itemListSchema = {
         <a href="/guides/757-electrical-cost-guide/" class="border border-coastal-navy/20 hover:border-teal-700 bg-white text-coastal-navy font-bold px-6 py-4 rounded-2xl text-sm">
           2026–2027 Cost &amp; Pricing Table →
         </a>
-        <a href="/guides/757-electrical-permits-dominion-energy/" class="border border-coastal-navy/20 hover:border-teal-700 bg-white text-coastal-navy font-bold px-6 py-4 rounded-2xl text-sm">
-          757 Permits &amp; Dominion Guide →
+        <a href="/guides/200-amp-panel-upgrade-cost-hampton-roads/" class="border border-coastal-navy/20 hover:border-teal-700 bg-white text-coastal-navy font-bold px-6 py-4 rounded-2xl text-sm">
+          200A Panel Upgrade Cost Guide →
+        </a>
+        <a href="/guides/whole-home-generator-vs-transfer-switch-757/" class="border border-coastal-navy/20 hover:border-teal-700 bg-white text-coastal-navy font-bold px-6 py-4 rounded-2xl text-sm">
+          Generator vs. Transfer Switch →
         </a>
       </div>
     </div>
@@ -203,10 +215,10 @@ const itemListSchema = {
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <AEODirectAnswer
         question="What residential and commercial electrical services are available across Hampton Roads (757)?"
-        summary="Scott's Electric LLC executes 14 core electrical disciplines across Virginia Beach, Norfolk, Chesapeake, Newport News, Hampton, Portsmouth, and Suffolk: 24/7 emergency troubleshooting, 200A/400A copper-busbar panel upgrades, Level 2 EV chargers, Generac/Kohler standby generators, NEC 680 pool/spa wiring, historic home & aluminum remediation, meter bases, 2-story chandeliers, detached shop subpanels, whole-home surge defense, code/PICRA inspections, recessed/landscape LEDs, smart automation, and 3-phase commercial switchgear."
+        summary="Scott's Electric LLC executes 15 core electrical disciplines across Virginia Beach, Norfolk, Chesapeake, Newport News, Hampton, Portsmouth, and Suffolk: 24/7 emergency troubleshooting, same-day small electrical repairs, 200A/400A copper-busbar panel upgrades, Level 2 EV chargers, Generac/Kohler standby generators, NEC 680 pool/spa wiring, historic home & aluminum remediation, meter bases, 2-story chandeliers, detached shop subpanels, whole-home surge defense, code/PICRA inspections, recessed/landscape LEDs, smart automation, and 3-phase commercial switchgear."
         facts={[
           { label: "Emergency Dispatch", value: "24/7 Call: (757) 536-0478", highlight: true },
-          { label: "Service Catalog", value: "14 Specialized NEC Scopes" },
+          { label: "Service Catalog", value: "15 Specialized NEC Scopes" },
           { label: "EV, Pool & Standby", value: "NEC 625, 680 & 702 Certified", highlight: true },
           { label: "3-Phase Commercial", value: "Square D I-Line, NQ & Meter Banks" },
           { label: "Municipal Permits", value: "Filed Across All 7 Cities" },
