@@ -79,9 +79,6 @@ const imageEntries = photoList
   .map(
     (p) => `    <image:image>
       <image:loc>${BASE}${xmlEscape(p.src)}</image:loc>
-      <image:title>${xmlEscape(p.title || p.technicalSpec || "Scott's Electric Verified 757 Field Installation")}</image:title>
-      <image:caption>${xmlEscape(p.seoAlt || p.caption || '')}</image:caption>
-      <image:geo_location>Hampton Roads, Virginia, USA</image:geo_location>
     </image:image>`
   )
   .join('\n');
