@@ -1,0 +1,821 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import AEODirectAnswer from '../../components/AEODirectAnswer.astro';
+import EEATAuthorCard from '../../components/EEATAuthorCard.astro';
+import AEOFAQ from '../../components/AEOFAQ.astro';
+import { siteConfig } from '../../config/site.js';
+
+const fullUrl = `${siteConfig.url}/tools/electrical-cost-calculator/`;
+
+const breadcrumbs = [
+  { name: 'Home', url: `${siteConfig.url}/` },
+  { name: '757 Cost Guide', url: `${siteConfig.url}/guides/757-electrical-cost-guide/` },
+  { name: 'Electrical Cost Calculator', url: fullUrl }
+];
+
+const PROJECTS = [
+  {
+    id: 'panel-200a',
+    name: '200-Amp Electrical Panel Upgrade',
+    shortName: '200A Panel Upgrade',
+    min: 2400,
+    max: 4200,
+    permitMin: 225,
+    permitMax: 375,
+    materialsRatio: 0.46,
+    timeline: '1 Day · Dominion Energy Disconnect/Reconnect Coordinated',
+    permitNote: 'City electrical permit, VA Class A Master sign-off, NEC 230.67 surge device & Dominion white-card reconnect included.',
+    badge: '$2,400–$4,200 base',
+    contactKey: 'panel'
+  },
+  {
+    id: 'panel-400a',
+    name: '400-Amp Heavy-Up / Service Upgrade',
+    shortName: '400A Heavy-Up',
+    min: 4800,
+    max: 8500,
+    permitMin: 350,
+    permitMax: 550,
+    materialsRatio: 0.48,
+    timeline: '1–2 Days · Dominion Energy Service Engineering & Twin 200A Panels',
+    permitNote: 'City electrical permit, Class 320/400A meter base, VA Class A Master sign-off & Dominion Energy service coordination included.',
+    badge: '$4,800–$8,500 base',
+    contactKey: 'panel'
+  },
+  {
+    id: 'ev-charger',
+    name: 'Level 2 EV Charger (NEMA 14-50 / Hardwired)',
+    shortName: 'Level 2 EV Charger',
+    min: 650,
+    max: 1650,
+    permitMin: 125,
+    permitMax: 225,
+    materialsRatio: 0.44,
+    timeline: '2–4 Hours · Single-Visit NEC Article 625 Dedicated 240V Circuit',
+    permitNote: 'City electrical permit (NEC 625), NEC 220.82 load calculation & VA Class A licensed installation included.',
+    badge: '$650–$1,650 base',
+    contactKey: 'ev'
+  },
+  {
+    id: 'standby-generator',
+    name: 'Whole-Home Standby Generator (Generac/Kohler)',
+    shortName: 'Standby Generator',
+    min: 8500,
+    max: 16000,
+    permitMin: 400,
+    permitMax: 650,
+    materialsRatio: 0.58,
+    timeline: '1–2 Days · 200A ATS, Hurricane Pad & Simulated Outage Test',
+    permitNote: 'City electrical & site/setback permitting, Dominion Energy ATS disconnect/reconnect & VA Class A commissioning included.',
+    badge: '$8,500–$16,000 base',
+    contactKey: 'generator'
+  },
+  {
+    id: 'generator-interlock',
+    name: '50A Portable Generator Interlock & Inlet Kit',
+    shortName: '50A Interlock Kit',
+    min: 900,
+    max: 1800,
+    permitMin: 125,
+    permitMax: 225,
+    materialsRatio: 0.42,
+    timeline: '2–3 Hours · UL-Listed Mechanical Interlock + NEMA 3R 50A Inlet',
+    permitNote: 'City electrical permit (NEC Article 702), zero-backfeed interlock listing & VA Class A inspection included.',
+    badge: '$900–$1,800 base',
+    contactKey: 'generator'
+  },
+  {
+    id: 'small-repair',
+    name: 'Small Electrical Repair (Outlet, GFCI, Switch, Tripping Breaker)',
+    shortName: 'Small Electrical Repair',
+    min: 149,
+    max: 425,
+    permitMin: 0,
+    permitMax: 0,
+    materialsRatio: 0.30,
+    timeline: '1–2 Hours · Same-Day Outfitted 757 Service Van Dispatch',
+    permitNote: 'Virginia USBC 108.2 minor maintenance repair (permit-exempt device swap) completed by a licensed VA Class A electrician.',
+    badge: '$149–$425 base',
+    contactKey: 'everyday'
+  },
+  {
+    id: 'garage-subpanel',
+    name: 'Garage / Workshop 240V Subpanel',
+    shortName: 'Workshop Subpanel',
+    min: 1200,
+    max: 2800,
+    permitMin: 200,
+    permitMax: 350,
+    materialsRatio: 0.45,
+    timeline: '4–8 Hours · 60A–100A Subpanel, 4-Wire Feeder & NEC 250.32 Grounding',
+    permitNote: 'City electrical permit (open-trench inspection if underground PVC feeder + final inspection) & VA Class A work included.',
+    badge: '$1,200–$2,800 base',
+    contactKey: 'panel'
+  }
+];
+
+const CITY_NOTES: Record<string, { permitOffice: string; note: string; slug: string }> = {
+  'Virginia Beach': {
+    permitOffice: 'City of Virginia Beach Permits & Inspections',
+    note: 'Electronic contractor permit portal typically approves residential electrical permits in 1–3 business days. Properties east of Independence Blvd and near Lynnhaven/Oceanfront/Sandbridge require salt-resistant NEMA 3R/4X enclosures and stainless hardware.',
+    slug: '/virginia-beach-electrician/'
+  },
+  Norfolk: {
+    permitOffice: 'City of Norfolk Division of Building Safety',
+    note: 'Permits filed electronically with Norfolk Building Safety. Historic neighborhoods (Ghent, Larchmont, Colonial Place, Freemason) often involve plaster-wall routing or grounding upgrades; Ocean View and East Beach exterior gear requires coastal corrosion protection.',
+    slug: '/norfolk-electrician/'
+  },
+  Chesapeake: {
+    permitOffice: 'City of Chesapeake Department of Development & Permits',
+    note: 'Chesapeake inspectors verify NEC 230.67 whole-home surge protection, dual 8-ft copper ground rods, and Base Flood Elevation (BFE) pad clearances on standby generators in Great Bridge, Deep Creek, and Hickory.',
+    slug: '/chesapeake-electrician/'
+  },
+  Hampton: {
+    permitOffice: 'City of Hampton Building Inspection Division',
+    note: 'Same-day Dominion Energy white-card coordination is available through Hampton Building Inspection. Buckroe Beach, Fox Hill, and Phoebus homes frequently combine panel swaps with corrosion-resistant meter sockets.',
+    slug: '/hampton-electrician/'
+  },
+  'Newport News': {
+    permitOffice: 'City of Newport News Department of Codes Compliance',
+    note: 'Contractor permits issue rapidly via Newport News Codes Compliance. Older Hilton Village and Hidenwood residences often benefit from checking legacy 100A service masts and crawlspace grounding during panel or EV work.',
+    slug: '/newport-news-electrician/'
+  },
+  Portsmouth: {
+    permitOffice: 'City of Portsmouth Department of Permits & Inspections',
+    note: 'Portsmouth Permits & Inspections coordinates direct utility release with Dominion Energy for service heavy-ups. Olde Towne, Port Norfolk, and Cradock homes regularly replace legacy fuse boxes, split-bus panels, or aluminum branch circuits.',
+    slug: '/portsmouth-electrician/'
+  },
+  Suffolk: {
+    permitOffice: 'City of Suffolk Division of Community Development & Inspections',
+    note: 'Suffolk inspections cover both Harbour View/North Suffolk newer builds and larger rural/workshop lots in Driver, Chuckatuck, and Whaleyville where detached shop trenching (18"+ Schedule 40/80 PVC) requires an open-trench check.',
+    slug: '/suffolk-electrician/'
+  }
+};
+
+const CONDITIONS = [
+  {
+    id: 'modern',
+    label: 'Modern Copper',
+    modifier: '+0%',
+    desc: 'Copper branch wiring with a serviceable breaker enclosure and intact grounding.'
+  },
+  {
+    id: 'older',
+    label: 'Older Home (1960s–1980s)',
+    modifier: '+10%',
+    desc: 'Aging conductors, tight stud cavities, or grounding/bonding updates required.'
+  },
+  {
+    id: 'hazard',
+    label: 'Federal Pacific / Zinsco / Fuse Box Hazard',
+    modifier: '+$450–$900',
+    desc: 'Obsolete hazard panel remediation, grounding electrode upgrades & underwriting sign-off.'
+  }
+];
+
+const DISTANCES = [
+  {
+    id: 'short',
+    label: 'Under 25 ft',
+    modifier: '+$0',
+    addMin: 0,
+    addMax: 0,
+    desc: 'Back-to-back or adjacent to the existing electrical panel.'
+  },
+  {
+    id: 'medium',
+    label: '25–60 ft',
+    modifier: '+$250–$550',
+    addMin: 250,
+    addMax: 550,
+    desc: 'Crawlspace, attic, or interior EMT/PVC conduit routing across the home.'
+  },
+  {
+    id: 'long',
+    label: 'Over 60 ft / Detached Garage',
+    modifier: '+$600–$1,400',
+    addMin: 600,
+    addMax: 1400,
+    desc: 'Long heavy-gauge copper feeder run, exterior PVC conduit, or trenching.'
+  }
+];
+
+const calculatorFaqs = [
+  {
+    question: 'How accurate is the 2026 Hampton Roads Electrical Cost Calculator?',
+    answer: 'This estimator uses 2026 Hampton Roads turnkey pricing from Scott\'s Electric LLC covering UL-listed copper/NEMA 3R materials, licensed VA Class A Master Electrician labor, and municipal electrical permits across all 7 cities. Final flat-rate pricing is locked in writing after an on-site check of your panel busbar, grounding electrode system, and exact wire routing path.'
+  },
+  {
+    question: 'Does the estimated range include municipal permits and Dominion Energy coordination?',
+    answer: 'Yes. For all permitted projects—200A and 400A panel upgrades, Level 2 EV chargers, standby generators, 50A interlocks, and garage subpanels—the itemized Permit & Inspection line covers electronic filing with your city building department and Dominion Energy disconnect/reconnect coordination when required. Routine outlet, switch, and breaker swaps fall under Virginia USBC 108.2 minor maintenance.'
+  },
+  {
+    question: 'Why does a Federal Pacific (FPE), Zinsco, or fuse box add $450 to $900?',
+    answer: 'Obsolete Federal Pacific Stab-Lok, Zinsco, and screw-in fuse boxes typically lack modern 2-rod grounding electrodes, intersystem bonding bridges, NEC 230.67 surge protection, or safe conductor slack. Remediation adds code-required grounding materials, box/riser modifications, and formal VA Class A inspection sign-off documentation for homeowners insurance.'
+  }
+];
+
+const calculatorSchema = [
+  {
+    '@type': 'WebApplication',
+    '@id': `${fullUrl}#webapp`,
+    name: '2026 Hampton Roads Electrical Cost Calculator',
+    url: fullUrl,
+    applicationCategory: 'UtilitiesApplication',
+    operatingSystem: 'Web',
+    browserRequirements: 'Requires JavaScript',
+    isAccessibleForFree: true,
+    dateModified: siteConfig.lastUpdated,
+    description: 'Free instant 2026 electrical cost estimator for Virginia Beach, Norfolk, Chesapeake, Hampton, Newport News, Portsmouth, and Suffolk covering 200A/400A panel upgrades, Level 2 EV chargers, standby generators, 50A interlocks, workshop subpanels, and small repairs.',
+    offers: {
+      '@type': 'Offer',
+      price: '0',
+      priceCurrency: 'USD'
+    },
+    creator: { '@id': `${siteConfig.url}/#organization` },
+    provider: { '@id': `${siteConfig.url}/#organization` },
+    reviewedBy: { '@id': `${siteConfig.url}/#master-electrician-reviewer` }
+  },
+  {
+    '@type': 'Service',
+    '@id': `${fullUrl}#service`,
+    name: 'Hampton Roads Electrical Estimating & Master Electrical Contracting',
+    serviceType: 'Electrical Contracting & Project Estimating',
+    url: fullUrl,
+    provider: { '@id': `${siteConfig.url}/#organization` },
+    areaServed: siteConfig.serviceAreas.map((area) => ({
+      '@type': 'City',
+      name: `${area.name}, VA`
+    })),
+    offers: {
+      '@type': 'AggregateOffer',
+      priceCurrency: 'USD',
+      lowPrice: '149',
+      highPrice: '16000',
+      offerCount: String(PROJECTS.length)
+    }
+  }
+];
+
+const clientDataJson = JSON.stringify({
+  projects: PROJECTS,
+  cities: CITY_NOTES,
+  distances: DISTANCES
+});
+---
+
+<Layout
+  title="Hampton Roads Electrical Cost Calculator | Scott's Electric"
+  description="Calculate 2026 Hampton Roads electrical costs instantly: 200A/400A panel upgrades, EV chargers, standby generators, interlocks & repairs with 757 permit notes."
+  keywords="Hampton Roads electrical cost calculator, Virginia Beach electrician price estimator, 200 amp panel upgrade cost calculator 757, EV charger installation cost Norfolk Chesapeake, standby generator cost estimator Hampton Roads"
+  ogImage={`${siteConfig.url}/assets/images/real/panels/img_4022.webp`}
+  breadcrumbs={breadcrumbs}
+  customSchema={calculatorSchema}
+>
+  <!-- Hero Header -->
+  <section class="coastal-sand-surface py-12 lg:py-16 border-b border-coastal-navy/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-4xl space-y-4">
+        <span class="font-mono text-[11px] font-bold text-teal-800 bg-teal-600/10 px-3.5 py-1.5 rounded-full border border-teal-600/20 uppercase tracking-widest inline-block">
+          2026 HAMPTON ROADS PRICING TOOL • ALL 7 CITIES OF 757
+        </span>
+        <h1 class="font-heading text-3xl sm:text-5xl lg:text-[54px] font-extrabold text-coastal-navy leading-[1.06]">
+          2026 Hampton Roads{' '}
+          <span class="font-editorial text-[1.12em] font-normal text-teal-700">
+            Electrical Cost Calculator
+          </span>
+        </h1>
+        <p class="text-sm sm:text-lg text-coastal-slate leading-relaxed speakable">
+          Select your project type, Hampton Roads city, panel condition, and wire run distance for an instant 2026 turnkey estimate—including itemized materials, VA Class A licensed labor, municipal permit notes, and Dominion Energy timelines.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Zero-Dependency Vanilla JS Interactive Calculator Workbench -->
+  <section class="py-10 lg:py-14 coastal-ocean-surface border-b border-white/10" id="cost-calculator-workbench">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
+        <!-- LEFT COLUMN: 4 Interactive Inputs (7 cols) -->
+        <div class="lg:col-span-7 space-y-6">
+          <!-- Step 1: Project Type -->
+          <div class="bento-card rounded-3xl p-5 sm:p-7 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="font-mono text-xs font-bold uppercase tracking-widest text-amber-400">
+                1. Select Electrical Project
+              </span>
+              <span class="font-mono text-[11px] text-slate-400">7 Core 757 Scopes</span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" role="radiogroup" aria-label="Electrical Project Type">
+              {PROJECTS.map((proj, idx) => (
+                <label
+                  data-project-card={proj.id}
+                  class={`calc-option-card cursor-pointer rounded-2xl border p-4 transition-all flex flex-col justify-between gap-2 min-h-[76px] ${
+                    idx === 0
+                      ? 'bg-slate-900 border-amber-400 shadow-gold-glow'
+                      : 'bg-slate-950/75 border-slate-800 hover:border-slate-600'
+                  }`}
+                >
+                  <input
+                    type="radio"
+                    name="calc_project"
+                    value={proj.id}
+                    checked={idx === 0}
+                    class="sr-only"
+                  />
+                  <div class="flex items-start justify-between gap-2">
+                    <span class="font-heading text-xs sm:text-sm font-bold text-white leading-snug">
+                      {proj.name}
+                    </span>
+                  </div>
+                  <div class="flex items-center justify-between gap-2 pt-1">
+                    <span class="font-mono text-[11px] font-bold text-amber-300 tabular-nums">
+                      {proj.badge}
+                    </span>
+                    <span
+                      data-project-check
+                      class={`font-mono text-[10px] font-bold uppercase px-2 py-0.5 rounded ${
+                        idx === 0 ? 'bg-amber-400 text-slate-950' : 'bg-slate-800 text-slate-400'
+                      }`}
+                    >
+                      {idx === 0 ? 'Selected' : 'Select'}
+                    </span>
+                  </div>
+                </label>
+              ))}
+            </div>
+          </div>
+
+          <!-- Step 2: Hampton Roads City -->
+          <div class="bento-card rounded-3xl p-5 sm:p-7 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="font-mono text-xs font-bold uppercase tracking-widest text-amber-400">
+                2. Hampton Roads City (Local Permit Rules)
+              </span>
+              <span class="font-mono text-[11px] text-cyan-300">All 7 Cities Covered</span>
+            </div>
+
+            <div class="flex flex-wrap gap-2.5" role="radiogroup" aria-label="Hampton Roads City">
+              {Object.keys(CITY_NOTES).map((city, idx) => (
+                <label
+                  data-city-pill={city}
+                  class={`cursor-pointer inline-flex items-center justify-center rounded-xl border px-3.5 py-2.5 text-xs font-bold transition-all min-h-[44px] ${
+                    idx === 0
+                      ? 'bg-cyan-400/15 border-cyan-400 text-cyan-200'
+                      : 'bg-slate-950/75 border-slate-800 text-slate-300 hover:border-slate-600'
+                  }`}
+                >
+                  <input
+                    type="radio"
+                    name="calc_city"
+                    value={city}
+                    checked={idx === 0}
+                    class="sr-only"
+                  />
+                  <span>{city}</span>
+                </label>
+              ))}
+            </div>
+          </div>
+
+          <!-- Step 3: Panel / Home Condition -->
+          <div class="bento-card rounded-3xl p-5 sm:p-7 space-y-4">
+            <span class="block font-mono text-xs font-bold uppercase tracking-widest text-amber-400">
+              3. Panel &amp; Home Wiring Condition
+            </span>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3" role="radiogroup" aria-label="Panel and Home Condition">
+              {CONDITIONS.map((cond, idx) => (
+                <label
+                  data-condition-card={cond.id}
+                  class={`cursor-pointer rounded-2xl border p-4 transition-all flex flex-col justify-between gap-2 min-h-[104px] ${
+                    idx === 0
+                      ? 'bg-slate-900 border-amber-400 shadow-gold-glow'
+                      : 'bg-slate-950/75 border-slate-800 hover:border-slate-600'
+                  }`}
+                >
+                  <input
+                    type="radio"
+                    name="calc_condition"
+                    value={cond.id}
+                    checked={idx === 0}
+                    class="sr-only"
+                  />
+                  <div class="space-y-1">
+                    <div class="flex items-center justify-between gap-2">
+                      <span class="font-heading text-xs sm:text-sm font-bold text-white leading-snug">
+                        {cond.label}
+                      </span>
+                    </div>
+                    <p class="text-[11px] text-slate-400 leading-relaxed">{cond.desc}</p>
+                  </div>
+                  <span class="font-mono text-[11px] font-extrabold text-amber-300 tabular-nums">
+                    {cond.modifier}
+                  </span>
+                </label>
+              ))}
+            </div>
+          </div>
+
+          <!-- Step 4: Wire Run Distance -->
+          <div class="bento-card rounded-3xl p-5 sm:p-7 space-y-4">
+            <span class="block font-mono text-xs font-bold uppercase tracking-widest text-amber-400">
+              4. Estimated Wire Run Distance from Panel
+            </span>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3" role="radiogroup" aria-label="Wire Run Distance">
+              {DISTANCES.map((dist, idx) => (
+                <label
+                  data-distance-card={dist.id}
+                  class={`cursor-pointer rounded-2xl border p-4 transition-all flex flex-col justify-between gap-2 min-h-[96px] ${
+                    idx === 0
+                      ? 'bg-slate-900 border-cyan-400'
+                      : 'bg-slate-950/75 border-slate-800 hover:border-slate-600'
+                  }`}
+                >
+                  <input
+                    type="radio"
+                    name="calc_distance"
+                    value={dist.id}
+                    checked={idx === 0}
+                    class="sr-only"
+                  />
+                  <div class="space-y-1">
+                    <span class="font-heading text-xs sm:text-sm font-bold text-white block">
+                      {dist.label}
+                    </span>
+                    <p class="text-[11px] text-slate-400 leading-relaxed">{dist.desc}</p>
+                  </div>
+                  <span class="font-mono text-[11px] font-extrabold text-cyan-300 tabular-nums">
+                    {dist.modifier}
+                  </span>
+                </label>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT COLUMN: Sticky Live Estimate Breakdown (5 cols) -->
+        <div class="lg:col-span-5 lg:sticky lg:top-24">
+          <div
+            class="rounded-3xl bg-slate-950 border border-amber-400/35 p-6 sm:p-7 shadow-card space-y-6"
+            aria-live="polite"
+            aria-atomic="true"
+          >
+            <!-- Headline Range -->
+            <div class="space-y-2 pb-5 border-b border-slate-800">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="font-mono text-[11px] font-bold uppercase tracking-widest text-amber-400">
+                  Estimated 2026 Hampton Roads Range
+                </span>
+                <span id="out-city-badge" class="font-mono text-[10px] font-bold uppercase bg-cyan-400/15 text-cyan-300 border border-cyan-400/30 px-2.5 py-1 rounded-full">
+                  Virginia Beach, VA
+                </span>
+              </div>
+              <div
+                id="out-range"
+                class="font-heading text-3xl sm:text-4xl font-extrabold text-white tracking-tight tabular-nums"
+              >
+                $2,400 – $4,200
+              </div>
+              <div id="out-project-name" class="text-xs sm:text-sm font-semibold text-amber-300">
+                200-Amp Electrical Panel Upgrade
+              </div>
+            </div>
+
+            <!-- Hazard Safety Remediation Alert (Dynamic) -->
+            <div
+              id="out-hazard-alert"
+              class="hidden rounded-2xl bg-amber-950/60 border border-amber-400/50 p-4 space-y-1"
+            >
+              <div class="font-mono text-[10px] font-extrabold uppercase tracking-wider text-amber-300">
+                SAFETY REMEDIATION INCLUDED (+$450 – $900)
+              </div>
+              <p class="text-xs text-slate-200 leading-relaxed">
+                Federal Pacific (Stab-Lok), Zinsco, and fuse box replacements include NEC 250 dual copper ground rods, intersystem bonding, and VA Class A underwriting sign-off documentation.
+              </p>
+            </div>
+
+            <!-- Itemized Breakdown -->
+            <div class="space-y-3">
+              <h2 class="font-mono text-[11px] font-bold uppercase tracking-widest text-slate-400">
+                Itemized Cost Breakdown
+              </h2>
+              <div class="rounded-2xl bg-slate-900/80 border border-slate-800 divide-y divide-slate-800/90 text-xs sm:text-sm">
+                <div class="flex items-center justify-between gap-3 px-4 py-3">
+                  <span class="text-slate-300">Materials, Copper &amp; UL Gear</span>
+                  <span id="out-materials" class="font-mono font-bold text-white tabular-nums whitespace-nowrap">
+                    $1,000 – $1,760
+                  </span>
+                </div>
+                <div class="flex items-center justify-between gap-3 px-4 py-3">
+                  <span class="text-slate-300">VA Class A Licensed Labor</span>
+                  <span id="out-labor" class="font-mono font-bold text-white tabular-nums whitespace-nowrap">
+                    $1,175 – $2,065
+                  </span>
+                </div>
+                <div class="flex items-center justify-between gap-3 px-4 py-3">
+                  <span class="text-slate-300">Permit, Inspection &amp; Utility Filing</span>
+                  <span id="out-permit-cost" class="font-mono font-bold text-emerald-300 tabular-nums whitespace-nowrap">
+                    $225 – $375
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Timeline & Permit Details -->
+            <div class="space-y-3 text-xs">
+              <div class="rounded-2xl bg-slate-900/60 border border-slate-800 p-4 space-y-1.5">
+                <div class="font-mono text-[10px] font-bold uppercase tracking-wider text-cyan-300">
+                  Typical Timeline
+                </div>
+                <p id="out-timeline" class="text-slate-200 font-semibold leading-relaxed">
+                  1 Day · Dominion Energy Disconnect/Reconnect Coordinated
+                </p>
+              </div>
+
+              <div class="rounded-2xl bg-slate-900/60 border border-slate-800 p-4 space-y-1.5">
+                <div class="font-mono text-[10px] font-bold uppercase tracking-wider text-emerald-300">
+                  Permit &amp; Inspection Inclusion
+                </div>
+                <p id="out-permit-note" class="text-slate-300 leading-relaxed">
+                  City electrical permit, VA Class A Master sign-off, NEC 230.67 surge device &amp; Dominion white-card reconnect included.
+                </p>
+              </div>
+
+              <div class="rounded-2xl bg-slate-900/60 border border-slate-800 p-4 space-y-1.5">
+                <div class="flex items-center justify-between gap-2">
+                  <span id="out-city-office" class="font-mono text-[10px] font-bold uppercase tracking-wider text-amber-300">
+                    City of Virginia Beach Permits &amp; Inspections
+                  </span>
+                  <a id="out-city-link" href="/virginia-beach-electrician/" class="font-mono text-[10px] font-bold text-cyan-300 hover:text-white underline shrink-0">
+                    City Hub →
+                  </a>
+                </div>
+                <p id="out-city-note" class="text-slate-300 leading-relaxed">
+                  Electronic contractor permit portal typically approves residential electrical permits in 1–3 business days. Properties east of Independence Blvd and near Lynnhaven/Oceanfront/Sandbridge require salt-resistant NEMA 3R/4X enclosures and stainless hardware.
+                </p>
+              </div>
+            </div>
+
+            <!-- 1-Click Action CTAs -->
+            <div class="space-y-3 pt-1">
+              <a
+                id="out-quote-cta"
+                href="/contact/?service=200-Amp%20Electrical%20Panel%20Upgrade&city=Virginia%20Beach&estimate=%242%2C400%20%E2%80%93%20%244%2C200"
+                class="cta-phone-beam w-full inline-flex items-center justify-center gap-2 bg-gradient-to-r from-amber-400 via-yellow-400 to-amber-500 hover:from-amber-300 hover:to-yellow-300 text-slate-950 font-extrabold text-sm px-6 py-4 rounded-2xl shadow-gold-glow transition-transform hover:scale-[1.01] min-h-[52px]"
+              >
+                <span>Lock In Exact On-Site Quote →</span>
+              </a>
+
+              <a
+                href="tel:7575360478"
+                class="w-full inline-flex items-center justify-center gap-2 bg-slate-900 hover:bg-slate-800 border border-slate-700 hover:border-amber-400/60 text-white font-extrabold text-xs sm:text-sm px-5 py-3.5 rounded-2xl transition-colors min-h-[48px]"
+              >
+                <svg class="w-4 h-4 text-amber-400 shrink-0" aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path>
+                </svg>
+                <span>Call 24/7 Dispatch: (757) 536-0478</span>
+              </a>
+
+              <p class="text-[11px] text-slate-400 text-center leading-relaxed">
+                Preliminary 2026 Hampton Roads estimate. Exact flat-rate pricing confirmed in writing before work starts.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Direct Answer Block + Related Guides + E-E-A-T Verification -->
+  <section class="py-12 coastal-dune-surface border-b border-coastal-navy/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+      <AEODirectAnswer
+        question="Direct Answer: How Much Do Electrical Projects Cost in Hampton Roads in 2026?"
+        summary="In 2026 across Virginia Beach, Norfolk, Chesapeake, Hampton, Newport News, Portsmouth, and Suffolk, common flat-rate electrical projects run $149–$425 for small repairs (outlets, GFCIs, switches, tripping breakers), $650–$1,650 for Level 2 EV chargers, $900–$1,800 for 50A portable generator interlock kits, $1,200–$2,800 for garage/workshop 240V subpanels, $2,400–$4,200 for 200-amp panel upgrades, $4,800–$8,500 for 400-amp heavy-ups, and $8,500–$16,000 for whole-home standby generators."
+        facts={[
+          { label: '200A Panel Upgrade', value: '$2,400 – $4,200 Base', highlight: true },
+          { label: '400A Service Heavy-Up', value: '$4,800 – $8,500 Base' },
+          { label: 'Level 2 EV Charger', value: '$650 – $1,650 Base', highlight: true },
+          { label: 'Standby Generator / 50A Interlock', value: '$8.5k–$16k • $900–$1,800' },
+          { label: 'Small Repairs / Workshop Subpanel', value: '$149–$425 • $1,200–$2,800' },
+          { label: 'Direct Quote Line', value: '(757) 536-0478' }
+        ]}
+        cityName="Hampton Roads (757)"
+      />
+
+      <!-- Related Deep-Dive Guides -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <a href="/guides/757-electrical-cost-guide/" class="sand-card p-6 rounded-3xl border border-teal-600/25 hover:border-teal-700 transition-colors space-y-2 block">
+          <span class="font-mono text-[10px] font-bold uppercase tracking-widest text-teal-700">15-SCOPE PRICE MATRIX</span>
+          <h2 class="font-heading text-lg font-extrabold text-coastal-navy">2026–2027 757 Electrical Cost Guide →</h2>
+          <p class="text-xs text-coastal-slate leading-relaxed">Full turnkey table covering panels, EV chargers, pool pads, historic rewiring, chandeliers, and 3-phase commercial scopes.</p>
+        </a>
+        <a href="/guides/200-amp-panel-upgrade-cost-hampton-roads/" class="sand-card p-6 rounded-3xl border border-coastal-navy/15 hover:border-teal-700 transition-colors space-y-2 block">
+          <span class="font-mono text-[10px] font-bold uppercase tracking-widest text-amber-700">PANEL HEAVY-UP BREAKDOWN</span>
+          <h2 class="font-heading text-lg font-extrabold text-coastal-navy">200-Amp Panel Upgrade Cost (757) →</h2>
+          <p class="text-xs text-coastal-slate leading-relaxed">Compare indoor swaps vs. full 100A→200A heavy-ups, FPE/Zinsco replacements, and the same-day Dominion Energy timeline.</p>
+        </a>
+        <a href="/guides/whole-home-generator-vs-transfer-switch-757/" class="sand-card p-6 rounded-3xl border border-coastal-navy/15 hover:border-teal-700 transition-colors space-y-2 block">
+          <span class="font-mono text-[10px] font-bold uppercase tracking-widest text-teal-700">HURRICANE BACKUP POWER</span>
+          <h2 class="font-heading text-lg font-extrabold text-coastal-navy">Standby Generator vs. 50A Interlock →</h2>
+          <p class="text-xs text-coastal-slate leading-relaxed">Side-by-side comparison of automatic Generac/Kohler standby systems vs. 50A portable interlocks and NEC 702 permits.</p>
+        </a>
+      </div>
+
+      <!-- Verified E-E-A-T Master Electrician Technical Review -->
+      <EEATAuthorCard
+        dateUpdated={siteConfig.lastUpdated}
+        topic="2026 Hampton Roads electrical cost calculator formulas, itemized labor/material splits, and 7-city permit notes"
+        variant="sand"
+      />
+    </div>
+  </section>
+
+  <!-- 3 Concrete Pricing FAQs (+ FAQPage JSON-LD) -->
+  <AEOFAQ faqs={calculatorFaqs} title="2026 Hampton Roads Electrical Cost Calculator FAQs" />
+
+  <!-- Zero-Dependency Vanilla JS Calculator Engine -->
+  <script is:inline id="calc-seed-data" type="application/json" set:html={clientDataJson} />
+  <script is:inline>
+    (function () {
+      var dataEl = document.getElementById('calc-seed-data');
+      if (!dataEl) return;
+      var DATA = JSON.parse(dataEl.textContent || '{}');
+      var PROJECTS = DATA.projects || [];
+      var CITIES = DATA.cities || {};
+      var DISTANCES = DATA.distances || [];
+
+      var state = {
+        projectId: PROJECTS[0] ? PROJECTS[0].id : 'panel-200a',
+        city: 'Virginia Beach',
+        condition: 'modern',
+        distance: 'short'
+      };
+
+      var fmt = function (n) {
+        return '$' + Math.round(n).toLocaleString('en-US');
+      };
+
+      var roundTo5 = function (n) {
+        return Math.round(n / 5) * 5;
+      };
+
+      var elRange = document.getElementById('out-range');
+      var elProjectName = document.getElementById('out-project-name');
+      var elCityBadge = document.getElementById('out-city-badge');
+      var elHazard = document.getElementById('out-hazard-alert');
+      var elMaterials = document.getElementById('out-materials');
+      var elLabor = document.getElementById('out-labor');
+      var elPermitCost = document.getElementById('out-permit-cost');
+      var elTimeline = document.getElementById('out-timeline');
+      var elPermitNote = document.getElementById('out-permit-note');
+      var elCityOffice = document.getElementById('out-city-office');
+      var elCityLink = document.getElementById('out-city-link');
+      var elCityNote = document.getElementById('out-city-note');
+      var elQuoteCta = document.getElementById('out-quote-cta');
+
+      function syncCardStyles() {
+        document.querySelectorAll('[data-project-card]').forEach(function (card) {
+          var active = card.getAttribute('data-project-card') === state.projectId;
+          card.classList.toggle('bg-slate-900', active);
+          card.classList.toggle('border-amber-400', active);
+          card.classList.toggle('shadow-gold-glow', active);
+          card.classList.toggle('bg-slate-950/75', !active);
+          card.classList.toggle('border-slate-800', !active);
+          var badge = card.querySelector('[data-project-check]');
+          if (badge) {
+            badge.textContent = active ? 'Selected' : 'Select';
+            badge.className = active
+              ? 'font-mono text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-amber-400 text-slate-950'
+              : 'font-mono text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-slate-800 text-slate-400';
+          }
+        });
+
+        document.querySelectorAll('[data-city-pill]').forEach(function (pill) {
+          var active = pill.getAttribute('data-city-pill') === state.city;
+          pill.classList.toggle('bg-cyan-400/15', active);
+          pill.classList.toggle('border-cyan-400', active);
+          pill.classList.toggle('text-cyan-200', active);
+          pill.classList.toggle('bg-slate-950/75', !active);
+          pill.classList.toggle('border-slate-800', !active);
+          pill.classList.toggle('text-slate-300', !active);
+        });
+
+        document.querySelectorAll('[data-condition-card]').forEach(function (card) {
+          var active = card.getAttribute('data-condition-card') === state.condition;
+          card.classList.toggle('bg-slate-900', active);
+          card.classList.toggle('border-amber-400', active);
+          card.classList.toggle('shadow-gold-glow', active);
+          card.classList.toggle('bg-slate-950/75', !active);
+          card.classList.toggle('border-slate-800', !active);
+        });
+
+        document.querySelectorAll('[data-distance-card]').forEach(function (card) {
+          var active = card.getAttribute('data-distance-card') === state.distance;
+          card.classList.toggle('bg-slate-900', active);
+          card.classList.toggle('border-cyan-400', active);
+          card.classList.toggle('bg-slate-950/75', !active);
+          card.classList.toggle('border-slate-800', !active);
+        });
+      }
+
+      function computeAndRender() {
+        var proj = PROJECTS.find(function (p) { return p.id === state.projectId; }) || PROJECTS[0];
+        var dist = DISTANCES.find(function (d) { return d.id === state.distance; }) || DISTANCES[0];
+        var cityInfo = CITIES[state.city] || CITIES['Virginia Beach'];
+
+        var totalMin = proj.min;
+        var totalMax = proj.max;
+
+        // Condition adjustment
+        if (state.condition === 'older') {
+          totalMin = roundTo5(totalMin * 1.1);
+          totalMax = roundTo5(totalMax * 1.1);
+        } else if (state.condition === 'hazard') {
+          totalMin += 450;
+          totalMax += 900;
+        }
+
+        // Wire run distance adjustment
+        totalMin += dist.addMin;
+        totalMax += dist.addMax;
+
+        // Permit component (exact sum guarantee: materials + labor + permit === total)
+        var permitMin = proj.permitMin;
+        var permitMax = proj.permitMax;
+        var nonPermitMin = Math.max(0, totalMin - permitMin);
+        var nonPermitMax = Math.max(0, totalMax - permitMax);
+
+        var matMin = roundTo5(nonPermitMin * proj.materialsRatio);
+        var matMax = roundTo5(nonPermitMax * proj.materialsRatio);
+        var labMin = nonPermitMin - matMin;
+        var labMax = nonPermitMax - matMax;
+
+        var rangeStr = fmt(totalMin) + ' – ' + fmt(totalMax);
+
+        if (elRange) elRange.textContent = rangeStr;
+        if (elProjectName) elProjectName.textContent = proj.name;
+        if (elCityBadge) elCityBadge.textContent = state.city + ', VA';
+        if (elHazard) elHazard.classList.toggle('hidden', state.condition !== 'hazard');
+
+        if (elMaterials) elMaterials.textContent = fmt(matMin) + ' – ' + fmt(matMax);
+        if (elLabor) elLabor.textContent = fmt(labMin) + ' – ' + fmt(labMax);
+        if (elPermitCost) {
+          elPermitCost.textContent =
+            permitMax === 0 ? '$0 (USBC 108.2 Exempt)' : fmt(permitMin) + ' – ' + fmt(permitMax);
+        }
+
+        if (elTimeline) elTimeline.textContent = proj.timeline;
+        if (elPermitNote) {
+          elPermitNote.textContent = proj.permitNote + ' Filed with ' + cityInfo.permitOffice + '.';
+        }
+        if (elCityOffice) elCityOffice.textContent = cityInfo.permitOffice;
+        if (elCityLink) elCityLink.setAttribute('href', cityInfo.slug);
+        if (elCityNote) elCityNote.textContent = cityInfo.note;
+
+        if (elQuoteCta) {
+          var qs =
+            '?service=' + encodeURIComponent(proj.name) +
+            '&city=' + encodeURIComponent(state.city) +
+            '&estimate=' + encodeURIComponent(rangeStr);
+          elQuoteCta.setAttribute('href', '/contact/' + qs);
+        }
+
+        syncCardStyles();
+      }
+
+      document.querySelectorAll('input[name="calc_project"]').forEach(function (input) {
+        input.addEventListener('change', function (e) {
+          state.projectId = e.target.value;
+          computeAndRender();
+        });
+      });
+
+      document.querySelectorAll('input[name="calc_city"]').forEach(function (input) {
+        input.addEventListener('change', function (e) {
+          state.city = e.target.value;
+          computeAndRender();
+        });
+      });
+
+      document.querySelectorAll('input[name="calc_condition"]').forEach(function (input) {
+        input.addEventListener('change', function (e) {
+          state.condition = e.target.value;
+          computeAndRender();
+        });
+      });
+
+      document.querySelectorAll('input[name="calc_distance"]').forEach(function (input) {
+        input.addEventListener('change', function (e) {
+          state.distance = e.target.value;
+          computeAndRender();
+        });
+      });
+
+      computeAndRender();
+    })();
+  </script>
+</Layout>

@@ -1,6 +1,7 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import AEODirectAnswer from '../../components/AEODirectAnswer.astro';
+import EEATAuthorCard from '../../components/EEATAuthorCard.astro';
 import AEOFAQ from '../../components/AEOFAQ.astro';
 import { siteConfig } from '../../config/site.js';
 
@@ -104,6 +105,7 @@ const articleSchema = {
   "datePublished": "2026-01-15",
   "dateModified": siteConfig.lastUpdated,
   "author": { "@id": `${siteConfig.url}/#organization` },
+  "reviewedBy": { "@id": `${siteConfig.url}/#master-electrician-reviewer` },
   "publisher": { "@id": `${siteConfig.url}/#organization` },
   "mainEntityOfPage": fullUrl
 };
@@ -135,6 +137,9 @@ const articleSchema = {
         <div class="pt-2 flex flex-wrap gap-3.5">
           <a href="tel:7575360478" class="cta-phone-beam bg-coastal-navy hover:bg-slate-800 text-white font-extrabold px-7 py-4 rounded-2xl text-sm shadow-coastal-elevated">
             24/7 Master Electrician: (757) 536-0478
+          </a>
+          <a href="/tools/electrical-cost-calculator/" class="bg-amber-400 hover:bg-amber-300 text-coastal-navy font-extrabold px-6 py-4 rounded-2xl text-sm">
+            2026 Electrical Cost Calculator →
           </a>
           <a href="/guides/757-electrical-cost-guide/" class="bg-white border border-coastal-navy/20 hover:border-teal-700 text-coastal-navy font-bold px-6 py-4 rounded-2xl text-sm">
             View 2026–2027 Cost Guide →
@@ -240,6 +245,12 @@ const articleSchema = {
           ))}
         </div>
       </div>
+      <!-- Verified E-E-A-T Technical Review -->
+      <EEATAuthorCard
+        dateUpdated={siteConfig.lastUpdated}
+        topic="Virginia USBC municipal electrical permits across all 7 Hampton Roads cities and Dominion Energy white-card reconnect rules"
+        variant="sand"
+      />
     </div>
   </section>
 

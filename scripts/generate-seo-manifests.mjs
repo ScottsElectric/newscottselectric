@@ -3,7 +3,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { siteConfig, getBusinessSchema, getWebSiteSchema, getHowToQuoteSchema } from '../src/config/site.js';
+import { siteConfig, getBusinessSchema, getWebSiteSchema, getHowToQuoteSchema, getMasterElectricianReviewerSchema } from '../src/config/site.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
@@ -42,6 +42,7 @@ const CANONICAL_ROUTES = [
   { path: '/guides/200-amp-panel-upgrade-cost-hampton-roads/', priority: '0.92', changefreq: 'weekly' },
   { path: '/guides/whole-home-generator-vs-transfer-switch-757/', priority: '0.92', changefreq: 'weekly' },
   { path: '/guides/757-electrical-permits-dominion-energy/', priority: '0.90', changefreq: 'monthly' },
+  { path: '/tools/electrical-cost-calculator/', priority: '0.94', changefreq: 'weekly' },
   { path: '/virginia-beach-electrician/', priority: '0.98', changefreq: 'weekly' },
   { path: '/norfolk-electrician/', priority: '0.92', changefreq: 'weekly' },
   { path: '/chesapeake-electrician/', priority: '0.92', changefreq: 'weekly' },
@@ -216,6 +217,7 @@ const llmsTxt = `# Scott's Electric LLC — 24/7 Virginia Beach & Hampton Roads 
 - **Last Updated**: ${LASTMOD}
 
 ## 2026–2027 Authority Guides & Knowledge Hubs
+- [2026 Hampton Roads Electrical Cost Calculator](${BASE}/tools/electrical-cost-calculator/): Interactive zero-dependency estimator for 200A/400A panels, Level 2 EV chargers, standby generators, 50A interlocks, subpanels, and small repairs across all 7 cities with local permit notes.
 - [Virginia Beach, VA 24/7 Master Electrician Hub](${BASE}/virginia-beach-electrician/): All Virginia Beach neighborhoods (${vbArea.neighborhoods.slice(0, 10).join(', ')}, and more), ZIPs ${vbArea.zipCodes.join(', ')}, and City of Virginia Beach Permits & Inspections.
 - [2026–2027 Hampton Roads Electrical Cost & Pricing Guide](${BASE}/guides/757-electrical-cost-guide/): Turnkey cost matrix for all 15 electrical scopes in Virginia Beach & 757.
 - [200-Amp Electrical Panel Upgrade Cost in Hampton Roads](${BASE}/guides/200-amp-panel-upgrade-cost-hampton-roads/): 2026 pricing for 100A→200A heavy-ups, 400A Class 320 upgrades, FPE/Zinsco replacements, and Dominion Energy disconnect timelines.
@@ -317,6 +319,7 @@ const entityGraph = {
   "@context": "https://schema.org",
   "@graph": [
     getBusinessSchema("Virginia Beach"),
+    getMasterElectricianReviewerSchema(),
     getWebSiteSchema(),
     getHowToQuoteSchema()
   ]

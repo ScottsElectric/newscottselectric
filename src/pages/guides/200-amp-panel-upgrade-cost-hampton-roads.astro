@@ -1,6 +1,7 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import AEODirectAnswer from '../../components/AEODirectAnswer.astro';
+import EEATAuthorCard from '../../components/EEATAuthorCard.astro';
 import InteractiveQuoteCalculator from '../../components/InteractiveQuoteCalculator.jsx';
 import AEOFAQ from '../../components/AEOFAQ.astro';
 import { siteConfig } from '../../config/site.js';
@@ -125,6 +126,7 @@ const articleSchema = {
   "datePublished": "2026-12-26",
   "dateModified": siteConfig.lastUpdated,
   "author": { "@id": `${siteConfig.url}/#organization` },
+  "reviewedBy": { "@id": `${siteConfig.url}/#master-electrician-reviewer` },
   "publisher": { "@id": `${siteConfig.url}/#organization` },
   "mainEntityOfPage": fullUrl,
   "about": [
@@ -160,12 +162,15 @@ const articleSchema = {
         <p class="text-sm sm:text-lg text-coastal-slate leading-relaxed speakable">
           Written by licensed Virginia Master Electricians at Scott's Electric LLC. Review exact 2026 turnkey costs for 100A-to-200A heavy-ups, 200A-to-400A Class 320 upgrades, and Federal Pacific, Zinsco, or Pushmatic panel replacements—plus the same-day Dominion Energy disconnect timeline and permit rules across all 7 cities of 757.
         </p>
-        <div class="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5">
+        <div class="pt-2 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3.5">
           <a href="tel:7575360478" class="cta-phone-beam inline-flex items-center justify-center bg-coastal-navy hover:bg-slate-800 text-white font-extrabold px-7 py-4 rounded-2xl text-sm shadow-coastal-elevated whitespace-nowrap">
             Call for Panel Quote: (757) 536-0478
           </a>
+          <a href="/tools/electrical-cost-calculator/" class="inline-flex items-center justify-center bg-amber-400 hover:bg-amber-300 text-coastal-navy font-extrabold px-6 py-4 rounded-2xl text-sm whitespace-nowrap">
+            Interactive 2026 Cost Calculator →
+          </a>
           <a href="/services/electrical-panel-upgrades/" class="inline-flex items-center justify-center bg-white border border-coastal-navy/20 hover:border-teal-700 text-coastal-navy font-bold px-6 py-4 rounded-2xl text-sm whitespace-nowrap">
-            200A &amp; 400A Panel Service Specs →
+            200A &amp; 400A Panel Specs →
           </a>
         </div>
       </div>
@@ -316,6 +321,12 @@ const articleSchema = {
           <p class="text-xs text-coastal-slate leading-relaxed">Step-by-step details on Virginia USBC inspections, meter bases, and emergency white-card restoration.</p>
         </a>
       </div>
+      <!-- Verified E-E-A-T Technical Review -->
+      <EEATAuthorCard
+        dateUpdated={siteConfig.lastUpdated}
+        topic="200A & 400A electrical panel upgrade pricing, FPE/Zinsco replacements, and Dominion Energy reconnect timelines"
+        variant="sand"
+      />
     </div>
   </section>
 

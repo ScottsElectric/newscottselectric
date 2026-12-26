@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   Zap,
   Car,
@@ -48,6 +48,41 @@ export default function InteractiveQuoteCalculator() {
   const [urgency, setUrgency] = useState('standard');
   const [submitted, setSubmitted] = useState(false);
   const [formData, setFormData] = useState({ name: '', phone: '', email: '' });
+  const [prefillSummary, setPrefillSummary] = useState(null);
+
+  useEffect(() => {
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const qCity = params.get('city');
+      const qService = params.get('service');
+      const qEstimate = params.get('estimate');
+
+      if (qCity) {
+        const matchedCity = CITIES.find((c) => c.toLowerCase() === qCity.toLowerCase());
+        if (matchedCity) setSelectedCity(matchedCity);
+      }
+
+      if (qService) {
+        const lower = qService.toLowerCase();
+        let mappedId = 'panel';
+        if (lower.includes('ev') || lower.includes('charger')) mappedId = 'ev';
+        else if (lower.includes('generator') || lower.includes('interlock')) mappedId = 'generator';
+        else if (lower.includes('small') || lower.includes('outlet') || lower.includes('repair')) mappedId = 'everyday';
+        else if (lower.includes('pool') || lower.includes('spa')) mappedId = 'pool';
+        else if (lower.includes('light') || lower.includes('chandelier')) mappedId = 'lighting';
+        else if (lower.includes('inspect')) mappedId = 'inspection';
+        setSelectedServices([mappedId]);
+      }
+
+      if (qService || qEstimate) {
+        setPrefillSummary({
+          service: qService || '',
+          city: qCity || '',
+          estimate: qEstimate || ''
+        });
+      }
+    } catch (_) {}
+  }, []);
 
   // NEC 220.82 Optional Dwelling Load Calculator State
   const [sqFt, setSqFt] = useState(2200);
@@ -129,8 +164,10 @@ export default function InteractiveQuoteCalculator() {
         email: formData.email,
         city: selectedCity,
         urgency: urgency,
-        services: serviceNames,
-        estimatedBudget: `$${calculateEstimate()} (NEC Calc: ${nec.calculatedAmps}A on ${panelAmps}A panel)`,
+        services: prefillSummary?.service ? `${prefillSummary.service} (${serviceNames})` : serviceNames,
+        estimatedBudget: prefillSummary?.estimate
+          ? `${prefillSummary.estimate} [2026 Calculator] | Quick Calc: $${calculateEstimate()} (NEC Calc: ${nec.calculatedAmps}A on ${panelAmps}A panel)`
+          : `$${calculateEstimate()} (NEC Calc: ${nec.calculatedAmps}A on ${panelAmps}A panel)`,
       }),
     })
       .then(() => setSubmitted(true))
@@ -158,6 +195,25 @@ export default function InteractiveQuoteCalculator() {
           <span>Skip Form — Call (757) 536-0478</span>
         </a>
       </div>
+
+      {/* Prefilled 2026 Cost Calculator Summary Banner */}
+      {prefillSummary && (
+        <div className="mb-7 rounded-2xl bg-teal-950/50 border border-teal-400/40 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div className="space-y-1">
+            <span className="font-mono text-[10px] font-bold uppercase tracking-widest text-teal-300 block">
+              2026 Cost Calculator Estimate Loaded
+            </span>
+            <p className="text-xs sm:text-sm text-white font-semibold">
+              {prefillSummary.service || 'Electrical Project'}
+              {prefillSummary.city ? ` in ${prefillSummary.city}, VA` : ''}
+              {prefillSummary.estimate ? ` · ${prefillSummary.estimate}` : ''}
+            </p>
+          </div>
+          <span className="font-mono text-[11px] text-amber-300 font-bold shrink-0">
+            Complete Step 4 below to lock in exact on-site pricing
+          </span>
+        </div>
+      )}
 
       {/* Workbench Mode Tabs */}
       <div className="grid grid-cols-2 gap-2 p-1.5 rounded-2xl bg-slate-950 border border-slate-800 mb-8 max-w-md">
