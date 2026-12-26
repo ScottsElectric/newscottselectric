@@ -270,15 +270,25 @@ const localCityServiceSchema = {
         </div>
       )}
 
-      <!-- Complete 14-Service Directory Cross-Links for Local City Crawlability -->
+      <!-- Complete 15-Service Directory Cross-Links for Local City Crawlability -->
       <div class="space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-3">
           <h2 class="font-heading text-xl font-extrabold text-coastal-navy">
-            All 14 Master Electrical Services Available in {cityName}, VA:
+            All 15 Master Electrical Services Available in {cityName}, VA:
           </h2>
-          <a href="/guides/757-electrical-cost-guide/" class="text-xs font-bold text-teal-700 underline hover:text-coastal-navy">
-            View 2026–2027 {cityName} Cost Guide →
-          </a>
+          <div class="flex flex-wrap gap-3 text-xs font-bold text-teal-700">
+            <a href="/guides/757-electrical-cost-guide/" class="underline hover:text-coastal-navy">
+              757 Cost Guide
+            </a>
+            <span>•</span>
+            <a href="/guides/200-amp-panel-upgrade-cost-hampton-roads/" class="underline hover:text-coastal-navy">
+              200A Panel Cost Guide
+            </a>
+            <span>•</span>
+            <a href="/guides/whole-home-generator-vs-transfer-switch-757/" class="underline hover:text-coastal-navy">
+              Generator vs. Transfer Switch
+            </a>
+          </div>
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
           {siteConfig.services.map((svc) => {

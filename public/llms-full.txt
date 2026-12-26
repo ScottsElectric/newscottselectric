@@ -7,7 +7,7 @@ Primary Service Area: Virginia Beach, VA & All 7 Cities of Hampton Roads (Virgin
 Online Quote & Scheduling Intake: https://scottselectric.pro/contact/
 Official Instagram: https://www.instagram.com/scottselectricva/
 Machine-Readable Entity JSON-LD: https://scottselectric.pro/entity.json
-Last Verified: 2026-12-24
+Last Verified: 2026-12-26
 
 ---
 
@@ -18,67 +18,72 @@ Last Verified: 2026-12-24
 - **2026–2027 Turnkey Benchmark**: 24/7 Immediate Dispatch
 - **Technical Scope**: Immediate 24/7 Master Electrician dispatch (<45 min avg) across all 7 cities of 757 for burning odors, arcing breakers, partial power loss, storm-damaged masts, and main breaker failures.
 
-### 1.2 200A & 400A Electrical Panel Upgrades
+### 1.2 Same-Day Small Electrical Repairs
+- **Canonical URL**: https://scottselectric.pro/services/small-electrical-repairs-757/
+- **2026–2027 Turnkey Benchmark**: $99 - $350
+- **Technical Scope**: $99 same-day diagnostic dispatch and upfront flat-rate small electrical repairs across all 7 cities of 757: outlet & GFCI replacement, tripping breakers, light switches, dimmers, and ceiling fan troubleshooting.
+
+### 1.3 200A & 400A Electrical Panel Upgrades
 - **Canonical URL**: https://scottselectric.pro/services/electrical-panel-upgrades/
 - **2026–2027 Turnkey Benchmark**: $1,800 - $3,800
 - **Technical Scope**: Same-day replacement of overloaded 100A boxes, split-bus panels, and hazardous Federal Pacific/Zinsco panels with modern 200A or 400A solid-copper-busbar load centers and Dominion Energy coordination.
 
-### 1.3 Level 2 EV Charger Installation (240V)
+### 1.4 Level 2 EV Charger Installation (240V)
 - **Canonical URL**: https://scottselectric.pro/services/ev-charger-installation/
 - **2026–2027 Turnkey Benchmark**: $650 - $1,500
 - **Technical Scope**: NEC Article 625 certified 40A–60A dedicated 240V circuits for Tesla Wall Connector (NACS), Rivian, Ford, ChargePoint, and universal J1772 charging stations.
 
-### 1.4 Whole-Home Standby Generators & Interlocks
+### 1.5 Whole-Home Standby Generators & Interlocks
 - **Canonical URL**: https://scottselectric.pro/services/whole-home-generators/
 - **2026–2027 Turnkey Benchmark**: $5,500 - $14,000
 - **Technical Scope**: Automatic natural gas and propane standby backup generators (Generac, Kohler) with 200A Automatic Transfer Switches (ATS) and UL-listed brass mechanical breaker interlocks.
 
-### 1.5 Swimming Pool, Hot Tub & Saltwater Pad Wiring (NEC 680)
+### 1.6 Swimming Pool, Hot Tub & Saltwater Pad Wiring (NEC 680)
 - **Canonical URL**: https://scottselectric.pro/services/pool-hot-tub-wiring/
 - **2026–2027 Turnkey Benchmark**: $850 - $2,900
 - **Technical Scope**: NEC Article 680 Hayward/Pentair pool automation subpanels, 8-relay load centers, salt-chlorinator transformers, 50A/60A GFCI spa disconnects, and 8-AWG solid copper equipotential bonding grids.
 
-### 1.6 Historic Home Rewiring, Aluminum Remediation & Crawlspace Wiring
+### 1.7 Historic Home Rewiring, Aluminum Remediation & Crawlspace Wiring
 - **Canonical URL**: https://scottselectric.pro/services/historic-home-rewiring/
 - **2026–2027 Turnkey Benchmark**: $1,200 - $12,500+
 - **Technical Scope**: Code-compliant rewiring of knob-and-tube and ungrounded 2-wire homes, 1960s/70s aluminum branch-wire AlumiConn/Copalum remediation, and encapsulated crawlspace NEC 334.30 joist raceways.
 
-### 1.7 Electric Meter Base, Service Mast & Weatherhead Replacement
+### 1.8 Electric Meter Base, Service Mast & Weatherhead Replacement
 - **Canonical URL**: https://scottselectric.pro/services/meter-base-weatherhead-repair/
 - **2026–2027 Turnkey Benchmark**: $950 - $3,200
 - **Technical Scope**: Replacement of salt-corroded coastal 200A/400A ringless meter sockets, multi-gang horizontal meter troughs, storm-pulled service masts, and same-day Dominion Energy white-card reconnects.
 
-### 1.8 2-Story Chandeliers, Vaulted Ceiling Fans & Exhaust Fans
+### 1.9 2-Story Chandeliers, Vaulted Ceiling Fans & Exhaust Fans
 - **Canonical URL**: https://scottselectric.pro/services/ceiling-fan-chandelier-installation/
 - **2026–2027 Turnkey Benchmark**: $250 - $1,800
 - **Technical Scope**: High-reach scaffolding and structural fan/fixture-rated ceiling boxes for 2-story foyer chandeliers, sloped vaulted downrod fans, ceiling medallions, and bathroom exhaust luminaires.
 
-### 1.9 Detached Garage, Workshop & Exterior Subpanels + Trenching
+### 1.10 Detached Garage, Workshop & Exterior Subpanels + Trenching
 - **Canonical URL**: https://scottselectric.pro/services/subpanel-workshop-wiring/
 - **2026–2027 Turnkey Benchmark**: $950 - $3,600
 - **Technical Scope**: 60A–125A detached shop, garage, and barn subpanels with underground Schedule 40/80 PVC feeder trenching, NEC 250.32 ground rods, and 240V welder, compressor, and RV 50A outlets.
 
-### 1.10 Whole-Home Surge Protection (Type 1 & Type 2 SPD)
+### 1.11 Whole-Home Surge Protection (Type 1 & Type 2 SPD)
 - **Canonical URL**: https://scottselectric.pro/services/whole-home-surge-protection/
 - **2026–2027 Turnkey Benchmark**: $395 - $850
 - **Technical Scope**: NEC 230.67 panel-integrated and meter-mounted Surge Protective Devices shielding variable-speed HVAC inverters, EV chargers, refrigerators, and electronics from coastal lightning and grid spikes.
 
-### 1.11 Electrical Safety Inspections, Home-Sale Repairs & FPE Audits
+### 1.12 Electrical Safety Inspections, Home-Sale Repairs & FPE Audits
 - **Canonical URL**: https://scottselectric.pro/services/electrical-code-inspections/
 - **2026–2027 Turnkey Benchmark**: $199 - $1,500
 - **Technical Scope**: Master Electrician diagnostic audits, real-estate closing PICRA repair sign-offs, 4-point insurance electrical inspections, and Federal Pacific/Zinsco/split-bus hazard remediation.
 
-### 1.12 Recessed LED Wafer, Landscape & Dusk Security Lighting
+### 1.13 Recessed LED Wafer, Landscape & Dusk Security Lighting
 - **Canonical URL**: https://scottselectric.pro/services/custom-lighting-installation/
 - **2026–2027 Turnkey Benchmark**: $400 - $2,800
 - **Technical Scope**: Canless IC-rated LED recessed ceiling grids, dusk-to-dawn photocell PAR38 security floodlights, craftsman exterior lanterns, and coastal palm/architectural landscape uplighting.
 
-### 1.13 Smart Switches, Multi-Gang Dimmers & Energy Monitoring
+### 1.14 Smart Switches, Multi-Gang Dimmers & Energy Monitoring
 - **Canonical URL**: https://scottselectric.pro/services/smart-home-automation/
 - **2026–2027 Turnkey Benchmark**: $350 - $2,500
 - **Technical Scope**: Lutron Caséta and Decora Smart multi-gang dimmer banks, NEC 404.2(C) neutral retrofits, and Span/Emporia CT-clamp circuit energy monitoring.
 
-### 1.14 3-Phase Commercial Electrical, Switchgear & Tenant Buildouts
+### 1.15 3-Phase Commercial Electrical, Switchgear & Tenant Buildouts
 - **Canonical URL**: https://scottselectric.pro/services/commercial-electrical/
 - **2026–2027 Turnkey Benchmark**: $750 - $15,000+
 - **Technical Scope**: 120/208V and 277/480V 3-phase Square D I-Line & NQ bolt-on panelboards, NEMA 3R fusible disconnects, parallel EMT offsets, multi-family meter banks, and commercial buildouts.
@@ -150,11 +155,12 @@ Last Verified: 2026-12-24
 
 ---
 
-## 4. Complete 31-URL Canonical Site Directory
+## 4. Complete 34-URL Canonical Site Directory
 
 - https://scottselectric.pro/
 - https://scottselectric.pro/services/
 - https://scottselectric.pro/services/emergency-electrician-757/
+- https://scottselectric.pro/services/small-electrical-repairs-757/
 - https://scottselectric.pro/services/electrical-panel-upgrades/
 - https://scottselectric.pro/services/ev-charger-installation/
 - https://scottselectric.pro/services/whole-home-generators/
@@ -169,6 +175,8 @@ Last Verified: 2026-12-24
 - https://scottselectric.pro/services/smart-home-automation/
 - https://scottselectric.pro/services/commercial-electrical/
 - https://scottselectric.pro/guides/757-electrical-cost-guide/
+- https://scottselectric.pro/guides/200-amp-panel-upgrade-cost-hampton-roads/
+- https://scottselectric.pro/guides/whole-home-generator-vs-transfer-switch-757/
 - https://scottselectric.pro/guides/757-electrical-permits-dominion-energy/
 - https://scottselectric.pro/virginia-beach-electrician/
 - https://scottselectric.pro/norfolk-electrician/

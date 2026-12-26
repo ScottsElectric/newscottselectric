@@ -26,6 +26,7 @@ interface Props {
   processSteps: Array<{ name: string; text: string }>;
   galleryPhotos: Array<{ src: string; alt: string; title: string }>;
   faqs: Array<{ question: string; answer: string }>;
+  relatedGuides?: Array<{ badge: string; title: string; desc: string; href: string }>;
 }
 
 const {
@@ -47,6 +48,7 @@ const {
   processSteps,
   galleryPhotos,
   faqs,
+  relatedGuides = [],
 } = Astro.props;
 
 const fullUrl = `${siteConfig.url}${slug.endsWith('/') ? slug : `${slug}/`}`;
@@ -155,6 +157,8 @@ const howToSchema = {
               <img
                 src={heroPhotoSrc}
                 alt={heroAlt}
+                fetchpriority="high"
+                decoding="async"
                 style={`object-position: ${heroFx}% ${heroFy}%;`}
                 class="w-full h-full object-cover hf-cam-push-in"
               />
@@ -253,6 +257,39 @@ const howToSchema = {
   <!-- Service-Specific AEO FAQs -->
   <AEOFAQ faqs={faqs} title={`${serviceName} Cost, Code & Permit FAQs`} />
 
+  {relatedGuides.length > 0 && (
+    <section class="py-12 coastal-sand-surface border-t border-coastal-navy/10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+        <div class="max-w-3xl">
+          <span class="font-mono text-[11px] font-bold uppercase tracking-widest text-teal-700">
+            RELATED 757 GUIDES &amp; SERVICES
+          </span>
+          <h2 class="font-heading text-xl sm:text-2xl font-extrabold text-coastal-navy mt-1">
+            Pricing Breakdowns &amp; Related Scopes
+          </h2>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+          {relatedGuides.map((g) => (
+            <a
+              href={g.href}
+              class="sand-card p-6 rounded-3xl border border-coastal-navy/15 hover:border-teal-700 transition-colors space-y-2 block"
+            >
+              <span class="font-mono text-[10px] font-bold uppercase tracking-widest text-teal-700">
+                {g.badge}
+              </span>
+              <h3 class="font-heading text-base sm:text-lg font-extrabold text-coastal-navy">
+                {g.title} →
+              </h3>
+              <p class="text-xs text-coastal-slate leading-relaxed">
+                {g.desc}
+              </p>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
   <!-- Internal Topical Silo Cross-Links (All 7 Cities + Guides) -->
   <section class="py-12 coastal-dune-surface border-t border-coastal-navy/10">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
@@ -263,9 +300,15 @@ const howToSchema = {
         <div class="flex flex-wrap gap-3 text-xs font-bold text-teal-700">
           <a href="/guides/757-electrical-cost-guide/" class="underline hover:text-coastal-navy">757 Cost Guide</a>
           <span>•</span>
-          <a href="/guides/757-electrical-permits-dominion-energy/" class="underline hover:text-coastal-navy">757 Permits &amp; Dominion Guide</a>
+          <a href="/guides/200-amp-panel-upgrade-cost-hampton-roads/" class="underline hover:text-coastal-navy">200A Panel Cost Guide</a>
           <span>•</span>
-          <a href="/services/" class="underline hover:text-coastal-navy">All 14 Electrical Scopes</a>
+          <a href="/guides/whole-home-generator-vs-transfer-switch-757/" class="underline hover:text-coastal-navy">Generator vs. Transfer Switch</a>
+          <span>•</span>
+          <a href="/services/small-electrical-repairs-757/" class="underline hover:text-coastal-navy">Same-Day Small Repairs</a>
+          <span>•</span>
+          <a href="/guides/757-electrical-permits-dominion-energy/" class="underline hover:text-coastal-navy">757 Permits &amp; Dominion</a>
+          <span>•</span>
+          <a href="/services/" class="underline hover:text-coastal-navy">All 15 Electrical Scopes</a>
         </div>
       </div>
       <div class="flex flex-wrap gap-2">

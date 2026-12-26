@@ -63,9 +63,21 @@ const geoPlacename = cityName === "Hampton Roads" ? "Virginia Beach" : cityName;
   <meta name="keywords" content={keywords} />
   <meta name="author" content="Scott's Electric LLC" />
 
-  <!-- Preconnect Google Fonts -->
+  <!-- Preconnect & Non-Blocking Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    media="print"
+    onload="this.media='all'"
+  />
+  <noscript>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    />
+  </noscript>
 
   <!-- Canonical & Search/AI Bot Directives -->
   <link rel="canonical" href={canonicalUrl} />
@@ -191,13 +203,13 @@ const geoPlacename = cityName === "Hampton Roads" ? "Virginia Beach" : cityName;
   </div>
 
   <!-- Desktop Motion-Edit Intro Sequence + Aperture Seam Handoff -->
-  <CoastalIntroDirector client:load />
+  <CoastalIntroDirector client:media="(min-width: 1024px)" />
 
-  <!-- Global GSAP + ScrollTrigger + Lenis Continuous Scroll Engine -->
-  <CoastalScrollEngine client:load />
+  <!-- Desktop GSAP + ScrollTrigger + Lenis Continuous Scroll Engine -->
+  <CoastalScrollEngine client:media="(min-width: 1024px)" />
 
   <!-- Immediate Residential-to-Upgrade Dispatch Funnel Modal -->
-  <LeadPopup client:load />
+  <LeadPopup client:idle />
 
   <!-- Accessibility Skip Link -->
   <a href="#main-content" class="skip-to-content">

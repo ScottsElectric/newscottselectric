@@ -1,0 +1,323 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import AEODirectAnswer from '../../components/AEODirectAnswer.astro';
+import InteractiveQuoteCalculator from '../../components/InteractiveQuoteCalculator.jsx';
+import AEOFAQ from '../../components/AEOFAQ.astro';
+import { siteConfig } from '../../config/site.js';
+
+const fullUrl = `${siteConfig.url}/guides/whole-home-generator-vs-transfer-switch-757/`;
+
+const breadcrumbs = [
+  { name: 'Home', url: `${siteConfig.url}/` },
+  { name: 'Whole-Home Generators', url: `${siteConfig.url}/services/whole-home-generators/` },
+  { name: 'Whole-Home Generator vs. Transfer Switch in 757', url: fullUrl }
+];
+
+const comparisonRows = [
+  {
+    factor: '2026 Hampton Roads Turnkey Cost',
+    standby: '$8,500 – $16,000 (unit + 200A ATS + pad + gas/elec)',
+    interlock: '$900 – $1,800 (50A inlet + interlock/manual switch; excludes portable unit)'
+  },
+  {
+    factor: 'Power Restoration Speed',
+    standby: 'Automatic in 10–15 seconds via 200A ATS (even while away)',
+    interlock: 'Manual: wheel unit outside, connect 50A cord, flip interlock (10–15 min)'
+  },
+  {
+    factor: 'Fuel Source & Runtime',
+    standby: 'Continuous Virginia Natural Gas or dedicated LP propane tank',
+    interlock: 'Gasoline or dual-fuel portable propane tanks (refuel every 8–12 hrs)'
+  },
+  {
+    factor: 'Central HVAC & Whole-Home Coverage',
+    standby: 'Runs central heat pumps, kitchen, sump pumps & well via load-shed modules',
+    interlock: 'Runs selective essential loads (fridge, lights, internet, sump; 1 AC w/ soft-start)'
+  },
+  {
+    factor: 'NEC Article 702 Utility Backfeed Safety',
+    standby: 'UL-listed 200A Service-Rated Automatic Transfer Switch (zero backfeed)',
+    interlock: 'UL-listed mechanical breaker interlock or manual transfer subpanel (zero backfeed)'
+  },
+  {
+    factor: 'Coastal Maintenance & Readiness',
+    standby: 'Automated weekly/bi-weekly self-test + annual oil/filter service',
+    interlock: 'Manual seasonal test run, fuel stabilizer & battery upkeep'
+  },
+  {
+    factor: 'Best Fit for Hampton Roads Storms',
+    standby: 'Multi-day hurricane outages, medical needs, travel, full-home HVAC comfort',
+    interlock: 'Budget-conscious hurricane backup when you already own a 7.5kW–12kW portable'
+  }
+];
+
+const loadSizingTiers = [
+  {
+    tier: 'ESSENTIAL CIRCUIT BACKUP',
+    capacity: '7.5kW – 12kW Portable + 50A Interlock',
+    cost: '$900 – $1,800 Installed',
+    runs: 'Refrigerator, chest freezer, sump pump, gas furnace blower or window AC, Wi-Fi/router, kitchen microwave, and LED lighting circuits across your panel.',
+    note: 'Add a Micro-Air EasyStart soft-starter on a 3-ton heat pump to run central AC on a 10kW–12kW portable generator.'
+  },
+  {
+    tier: 'MID-SIZE AUTOMATIC STANDBY',
+    capacity: '14kW – 18kW Generac / Kohler + 200A ATS',
+    cost: '$8,500 – $11,500 Turnkey',
+    runs: 'Ideal for 1,600–2,600 sq ft Hampton Roads homes with gas heat/water heating. Powers a 3–4 ton AC unit, full kitchen, sump pumps, and all general lighting automatically.',
+    note: 'Uses 1–2 NEC 702.4 smart load-shed modules to manage electric dryers or ovens during peak HVAC startup.'
+  },
+  {
+    tier: 'WHOLE-ESTATE AUTOMATIC STANDBY',
+    capacity: '22kW – 26kW Air-Cooled Standby + 200A ATS',
+    cost: '$11,500 – $16,000 Turnkey',
+    runs: 'Built for 2,600–4,500+ sq ft coastal homes in Virginia Beach, Chesapeake, Norfolk, and Suffolk with dual HVAC zones, well pumps, dehumidifiers, and home offices.',
+    note: 'RhinoCoat aluminum enclosure + hurricane composite pad resist salt fog and coastal wind gusts.'
+  }
+];
+
+const permitSteps = [
+  {
+    step: '01',
+    title: 'NEC 702 Load Calculation & NFPA 37 Placement',
+    detail: 'We calculate locked-rotor HVAC starting amps and verify NFPA 37 clearances: minimum 18 inches from exterior walls (with fire-rated backing) and at least 5 feet from operable windows, doors, and soffit vents.'
+  },
+  {
+    step: '02',
+    title: 'Flood-Zone & Municipal Permits (All 7 Cities)',
+    detail: 'For standby generators, we submit electrical and site-plan packages to your city building office (accounting for Base Flood Elevation in Ocean View, Buckroe Beach, Sandbridge, and Great Bridge). Portable 50A interlocks require a straightforward municipal electrical permit.'
+  },
+  {
+    step: '03',
+    title: 'Dominion Energy Disconnect & Transfer Hardware',
+    detail: 'Installing a 200A service-rated Automatic Transfer Switch includes a coordinated morning Dominion Energy disconnect and same-day reconnect. Portable 50A SS2-50P inlet boxes + mechanical interlock kits install in 2–3 hours.'
+  },
+  {
+    step: '04',
+    title: 'Simulated Outage Inspection & Sign-Off',
+    detail: 'We pull utility power under household load to confirm automatic transfer timing (under 10–15 seconds), verify zero utility backfeed, check floating-vs-bonded neutral compatibility on portables, and complete final city inspection.'
+  }
+];
+
+const generatorFaqs = [
+  {
+    question: "How much does a whole-home standby generator cost vs. a 50A transfer switch in Hampton Roads?",
+    answer: "In Hampton Roads in 2026, a turnkey whole-home standby generator (14kW–26kW Generac or Kohler with a 200A service-rated Automatic Transfer Switch, hurricane pad, permits, and electrical/gas integration) typically costs $8,500 to $16,000. By comparison, installing a code-compliant 50A exterior generator inlet box with a UL-listed mechanical breaker interlock or manual transfer switch runs $900 to $1,800 (not including the portable generator itself)."
+  },
+  {
+    question: "Is a mechanical breaker interlock kit better than a 6-to-10 circuit manual transfer switch?",
+    answer: "For most Hampton Roads homes with a 200A main breaker panel, a UL-listed mechanical breaker interlock kit paired with a 50A SS2-50P exterior inlet box is more flexible and costs less than a fixed manual transfer subpanel. A manual transfer subpanel locks you into 6–10 pre-wired circuits, whereas an interlock lets you selectively toggle any breaker in your main panel up to your generator's rated wattage."
+  },
+  {
+    question: "Can a 50A portable generator interlock run my central air conditioner during a Virginia hurricane?",
+    answer: "Yes, when properly sized. A 50A 240V inlet delivers up to 12,000 watts. Pairing a 10,000W–12,000W portable generator with an HVAC soft-starter on your outdoor condenser typically allows you to run a 3-to-4 ton central heat pump alongside refrigeration, sump pumps, and lighting."
+  },
+  {
+    question: "Why does my portable generator trip its GFCI when plugged into my house inlet box?",
+    answer: "Your home's main electrical panel already bonds neutral to ground. If you connect a portable generator that also has a 'bonded neutral' frame to a standard breaker interlock, the dual bond creates a parallel ground path that trips the generator's built-in GFCI breaker. Standard interlocks require a 'floating neutral' portable generator, or a switched-neutral transfer switch."
+  },
+  {
+    question: "Do I need permits in Virginia Beach, Norfolk, Chesapeake, Hampton, or Newport News for a generator interlock or standby unit?",
+    answer: "Yes. Both a 50A portable generator interlock/inlet and a whole-home standby generator require a municipal electrical permit under NEC Article 702 and the Virginia USBC. Permanent standby generators also require setback/clearance review and gas/fuel permitting, all coordinated by Scott's Electric LLC."
+  },
+  {
+    question: "How far must a standby generator sit from windows, doors, and property lines in 757?",
+    answer: "Under NFPA 37 and manufacturer listings, air-cooled Generac and Kohler generators require 18 inches clearance from the exterior wall and at least 5 feet from operable windows, doors, fresh-air intakes, and attic vents. Municipal side-yard zoning setbacks and coastal flood-elevation rules also apply depending on your city."
+  },
+  {
+    question: "What size standby generator does a typical 2,500 sq ft Hampton Roads home need?",
+    answer: "Most 2,200 to 3,200 sq ft homes in Hampton Roads run reliably on an 18kW to 24kW air-cooled standby generator paired with a 200A service-rated Automatic Transfer Switch and 1–2 smart load-shed modules for secondary HVAC zones, electric water heaters, or EV chargers."
+  }
+];
+
+const articleSchema = {
+  "@type": "Article",
+  "@id": `${fullUrl}#article`,
+  "headline": "Whole-Home Standby Generator vs. 50A Transfer Switch & Interlock in Hampton Roads (757)",
+  "description": "Side-by-side Hampton Roads hurricane backup power comparison: Generac/Kohler standby whole-home generators ($8,500–$16,000) vs 50A portable generator interlocks & manual transfer switches ($900–$1,800).",
+  "image": `${siteConfig.url}/assets/images/real/panels/img_3691.webp`,
+  "datePublished": "2026-12-26",
+  "dateModified": siteConfig.lastUpdated,
+  "author": { "@id": `${siteConfig.url}/#organization` },
+  "publisher": { "@id": `${siteConfig.url}/#organization` },
+  "mainEntityOfPage": fullUrl,
+  "about": [
+    "Whole-Home Standby Generator Cost Hampton Roads",
+    "50A Portable Generator Interlock vs Manual Transfer Switch",
+    "NEC Article 702 Backup Power Permits 757",
+    "Hurricane Season Generator Sizing Virginia Beach and Norfolk"
+  ]
+};
+---
+
+<Layout
+  title="Whole-Home Generator vs. Transfer Switch | Scott's Electric"
+  description="Compare whole-home standby generators ($8,500–$16,000) vs 50A portable interlocks ($900–$1,800) in Hampton Roads: sizing, permits & hurricane readiness."
+  keywords="whole home generator vs transfer switch Hampton Roads, standby generator vs portable interlock 757, backup generators for homes Hampton Roads, 50 amp generator interlock cost Virginia Beach, Generac installation cost Norfolk, generator transfer switch Chesapeake Hampton"
+  ogImage={`${siteConfig.url}/assets/images/real/panels/img_3691.webp`}
+  breadcrumbs={breadcrumbs}
+  customSchema={[articleSchema]}
+>
+  <section class="coastal-sand-surface py-14 lg:py-20 border-b border-coastal-navy/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-4xl space-y-5">
+        <span class="font-mono text-[11px] font-bold text-teal-700 bg-teal-600/10 px-3.5 py-1.5 rounded-full border border-teal-600/20 uppercase tracking-widest inline-block">
+          HAMPTON ROADS HURRICANE BACKUP COMPARISON • NEC ARTICLE 702
+        </span>
+        <h1 class="font-heading text-3xl sm:text-5xl lg:text-6xl font-extrabold text-coastal-navy leading-[1.06]">
+          Whole-Home Generator vs.{' '}
+          <span class="font-editorial text-[1.12em] font-normal text-teal-700">
+            Transfer Switch in 757
+          </span>
+        </h1>
+        <p class="text-sm sm:text-lg text-coastal-slate leading-relaxed speakable">
+          Preparing for Coastal Virginia hurricane and Nor'easter outages? Compare a turnkey automatic standby generator (Generac/Kohler with 200A ATS) against a 50-amp portable generator interlock or manual transfer switch—real 2026 Hampton Roads costs, load sizing, and municipal permit steps.
+        </p>
+        <div class="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5">
+          <a href="tel:7575360478" class="cta-phone-beam inline-flex items-center justify-center bg-coastal-navy hover:bg-slate-800 text-white font-extrabold px-7 py-4 rounded-2xl text-sm shadow-coastal-elevated whitespace-nowrap">
+            Call for Quote: (757) 536-0478
+          </a>
+          <a href="/services/whole-home-generators/" class="inline-flex items-center justify-center bg-white border border-coastal-navy/20 hover:border-teal-700 text-coastal-navy font-bold px-6 py-4 rounded-2xl text-sm whitespace-nowrap">
+            View Standby &amp; Interlock Service →
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-8 coastal-ocean-surface">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <AEODirectAnswer
+        question="Direct Answer: Standby Whole-Home Generator vs. 50A Portable Transfer Switch / Interlock in Hampton Roads"
+        summary="In Hampton Roads (757), a turnkey whole-home standby generator (Generac or Kohler 14kW–26kW with a 200A Automatic Transfer Switch) costs $8,500 to $16,000 and restores central HVAC, refrigeration, and sump pumps automatically in 10–15 seconds on natural gas or propane. A 50A portable generator interlock kit or manual transfer switch with an exterior NEMA 3R inlet box costs $900 to $1,800 installed and safely feeds essential household circuits from a 7.5kW–12kW portable generator without utility backfeed."
+        facts={[
+          { label: "Whole-Home Standby (Turnkey)", value: "$8,500 – $16,000 (14kW–26kW)", highlight: true },
+          { label: "50A Interlock / Manual Switch", value: "$900 – $1,800 Installed", highlight: true },
+          { label: "Standby Transfer Time", value: "10–15 Seconds Automatic" },
+          { label: "Portable Interlock Install", value: "2 – 3 Hours (Single Visit)" },
+          { label: "Compliance Standard", value: "NEC Article 702 + NFPA 37" },
+          { label: "757 Direct Line", value: "(757) 536-0478" }
+        ]}
+        cityName="Hampton Roads (757)"
+      />
+    </div>
+  </section>
+
+  <!-- Side-by-Side Comparison Table -->
+  <section class="py-16 coastal-dune-surface border-t border-coastal-navy/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-14">
+      <div class="space-y-6">
+        <div class="max-w-3xl">
+          <span class="font-mono text-[11px] font-bold uppercase tracking-widest text-teal-700">
+            SIDE-BY-SIDE HURRICANE SEASON COMPARISON
+          </span>
+          <h2 class="font-heading text-2xl sm:text-4xl font-extrabold text-coastal-navy mt-2">
+            Standby Generator vs.{' '}
+            <span class="font-editorial text-[1.12em] font-normal text-amber-600">
+              50A Interlock / Manual Transfer Switch
+            </span>
+          </h2>
+        </div>
+
+        <div class="overflow-x-auto rounded-3xl border border-coastal-navy/15 bg-white shadow-coastal-card">
+          <table class="w-full text-left border-collapse min-w-[700px]">
+            <thead>
+              <tr class="bg-coastal-navy text-white font-mono text-[11px] uppercase tracking-wider">
+                <th class="py-4 px-5">Comparison Factor</th>
+                <th class="py-4 px-5">Whole-Home Standby Generator (Generac / Kohler)</th>
+                <th class="py-4 px-5">50A Portable Interlock / Manual Transfer Switch</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-coastal-navy/10 text-xs sm:text-sm text-coastal-slate">
+              {comparisonRows.map((row) => (
+                <tr class="hover:bg-coastal-sand/60 transition-colors">
+                  <td class="py-4 px-5 font-bold text-coastal-navy whitespace-nowrap">{row.factor}</td>
+                  <td class="py-4 px-5 leading-relaxed">{row.standby}</td>
+                  <td class="py-4 px-5 leading-relaxed">{row.interlock}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Load Sizing Guide -->
+      <div class="space-y-6">
+        <div class="max-w-3xl">
+          <span class="font-mono text-[11px] font-bold uppercase tracking-widest text-teal-700">
+            NEC 702.4 LOAD SIZING GUIDE
+          </span>
+          <h2 class="font-heading text-2xl sm:text-3xl font-extrabold text-coastal-navy mt-2">
+            How Much Backup Capacity Does Your 757 Home Need?
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {loadSizingTiers.map((item) => (
+            <div class="sand-card p-6 sm:p-7 rounded-3xl flex flex-col justify-between space-y-4">
+              <div class="space-y-3">
+                <span class="font-mono text-[10px] font-bold uppercase tracking-widest text-teal-700 bg-teal-600/10 px-2.5 py-1 rounded inline-block">
+                  {item.tier}
+                </span>
+                <h3 class="font-heading text-xl font-extrabold text-coastal-navy">{item.capacity}</h3>
+                <div class="font-mono text-sm font-extrabold text-amber-700">{item.cost}</div>
+                <p class="text-xs sm:text-sm text-coastal-slate leading-relaxed">{item.runs}</p>
+              </div>
+              <p class="text-xs text-coastal-navy/80 pt-3 border-t border-coastal-navy/10 leading-relaxed">
+                <strong>Master Electrician Note:</strong> {item.note}
+              </p>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <!-- Local Permit & Inspection Steps -->
+      <div class="sand-card rounded-3xl p-6 sm:p-10 space-y-8">
+        <div class="max-w-3xl">
+          <span class="font-mono text-[11px] font-bold uppercase tracking-widest text-teal-700">
+            HAMPTON ROADS PERMIT &amp; INSPECTION WORKFLOW
+          </span>
+          <h2 class="font-heading text-2xl sm:text-3xl font-extrabold text-coastal-navy mt-2">
+            4-Step Local Code &amp; Inspection Process
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          {permitSteps.map((s) => (
+            <div class="space-y-2 border-l-2 border-teal-600 pl-4">
+              <span class="font-mono text-xs font-extrabold text-amber-700">STEP {s.step}</span>
+              <h3 class="font-heading text-base font-bold text-coastal-navy">{s.title}</h3>
+              <p class="text-xs text-coastal-slate leading-relaxed">{s.detail}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <!-- Prominent Internal CTAs -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <a href="/services/whole-home-generators/" class="sand-card p-6 rounded-3xl border border-teal-600/25 hover:border-teal-700 transition-colors space-y-2 block">
+          <span class="font-mono text-[10px] font-bold uppercase tracking-widest text-teal-700">PRIMARY SERVICE</span>
+          <h3 class="font-heading text-lg font-extrabold text-coastal-navy">Whole-Home Generators &amp; Interlocks →</h3>
+          <p class="text-xs text-coastal-slate leading-relaxed">Explore our Generac, Kohler, 200A ATS, and brass mechanical interlock installations across all 7 cities.</p>
+        </a>
+        <a href="/guides/200-amp-panel-upgrade-cost-hampton-roads/" class="sand-card p-6 rounded-3xl border border-coastal-navy/15 hover:border-teal-700 transition-colors space-y-2 block">
+          <span class="font-mono text-[10px] font-bold uppercase tracking-widest text-amber-700">PANEL CAPACITY CHECK</span>
+          <h3 class="font-heading text-lg font-extrabold text-coastal-navy">200-Amp Panel Upgrade Cost Guide →</h3>
+          <p class="text-xs text-coastal-slate leading-relaxed">Pairing a 200A ATS or interlock with an older 100A/FPE box? Check 2026 heavy-up costs and Dominion timing.</p>
+        </a>
+        <a href="/guides/757-electrical-cost-guide/" class="sand-card p-6 rounded-3xl border border-coastal-navy/15 hover:border-teal-700 transition-colors space-y-2 block">
+          <span class="font-mono text-[10px] font-bold uppercase tracking-widest text-teal-700">FULL 757 PRICING</span>
+          <h3 class="font-heading text-lg font-extrabold text-coastal-navy">2026–2027 757 Electrical Cost Guide →</h3>
+          <p class="text-xs text-coastal-slate leading-relaxed">See transparent turnkey pricing across all 15 residential and commercial electrical scopes in Hampton Roads.</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section id="calculator" class="py-16 coastal-ocean-surface border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <InteractiveQuoteCalculator client:visible />
+    </div>
+  </section>
+
+  <AEOFAQ faqs={generatorFaqs} title="Whole-Home Generator vs. Transfer Switch FAQs (757)" />
+</Layout>

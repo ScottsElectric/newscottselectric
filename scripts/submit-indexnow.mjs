@@ -1,5 +1,5 @@
 // scripts/submit-indexnow.mjs
-// Submits all 31 canonical site URLs to Bing & IndexNow search engine protocol
+// Submits all 34 canonical site URLs to Bing & IndexNow search engine protocol
 
 const HOST = 'scottselectric.pro';
 const KEY = '8de8644e2b484a7a9d260db1629248d2';
@@ -9,6 +9,7 @@ const URL_LIST = [
   `https://${HOST}/`,
   `https://${HOST}/services/`,
   `https://${HOST}/services/emergency-electrician-757/`,
+  `https://${HOST}/services/small-electrical-repairs-757/`,
   `https://${HOST}/services/electrical-panel-upgrades/`,
   `https://${HOST}/services/ev-charger-installation/`,
   `https://${HOST}/services/whole-home-generators/`,
@@ -23,6 +24,8 @@ const URL_LIST = [
   `https://${HOST}/services/smart-home-automation/`,
   `https://${HOST}/services/commercial-electrical/`,
   `https://${HOST}/guides/757-electrical-cost-guide/`,
+  `https://${HOST}/guides/200-amp-panel-upgrade-cost-hampton-roads/`,
+  `https://${HOST}/guides/whole-home-generator-vs-transfer-switch-757/`,
   `https://${HOST}/guides/757-electrical-permits-dominion-energy/`,
   `https://${HOST}/virginia-beach-electrician/`,
   `https://${HOST}/norfolk-electrician/`,

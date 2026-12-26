@@ -13,7 +13,7 @@ export const siteConfig = {
   currenciesAccepted: "USD",
   paymentAccepted: "Cash, Credit Card, Debit Card, Check, Financing",
   foundingDate: "2012",
-  lastUpdated: "2026-12-24",
+  lastUpdated: "2026-12-26",
   instagram: "https://www.instagram.com/scottselectricva/",
   sameAs: [
     "https://www.instagram.com/scottselectricva/"
@@ -120,6 +120,13 @@ export const siteConfig = {
       priceRange: "24/7 Immediate Dispatch"
     },
     {
+      id: "small-electrical-repairs-757",
+      name: "Same-Day Small Electrical Repairs",
+      url: "https://scottselectric.pro/services/small-electrical-repairs-757/",
+      description: "$99 same-day diagnostic dispatch and upfront flat-rate small electrical repairs across all 7 cities of 757: outlet & GFCI replacement, tripping breakers, light switches, dimmers, and ceiling fan troubleshooting.",
+      priceRange: "$99 - $350"
+    },
+    {
       id: "electrical-panel-upgrades",
       name: "200A & 400A Electrical Panel Upgrades",
       url: "https://scottselectric.pro/services/electrical-panel-upgrades/",
@@ -216,6 +223,16 @@ export const siteConfig = {
       title: "2026–2027 Hampton Roads Electrical Cost & Pricing Guide",
       url: "https://scottselectric.pro/guides/757-electrical-cost-guide/",
       slug: "/guides/757-electrical-cost-guide/"
+    },
+    {
+      title: "200-Amp Electrical Panel Upgrade Cost in Hampton Roads (2026)",
+      url: "https://scottselectric.pro/guides/200-amp-panel-upgrade-cost-hampton-roads/",
+      slug: "/guides/200-amp-panel-upgrade-cost-hampton-roads/"
+    },
+    {
+      title: "Whole-Home Standby Generator vs. 50A Transfer Switch & Interlock (757)",
+      url: "https://scottselectric.pro/guides/whole-home-generator-vs-transfer-switch-757/",
+      slug: "/guides/whole-home-generator-vs-transfer-switch-757/"
     },
     {
       title: "757 Municipal Electrical Permits & Dominion Energy Disconnect Guide",

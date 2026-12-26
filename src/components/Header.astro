@@ -11,6 +11,7 @@ const cities = [
 
 const primaryServices = [
   { name: '24/7 Emergency Electrician', slug: '/services/emergency-electrician-757/' },
+  { name: 'Same-Day Small Repairs ($99)', slug: '/services/small-electrical-repairs-757/' },
   { name: '200A & 400A Panel Upgrades', slug: '/services/electrical-panel-upgrades/' },
   { name: 'Level 2 EV Charger Circuits', slug: '/services/ev-charger-installation/' },
   { name: 'Whole-Home Standby Generators', slug: '/services/whole-home-generators/' },
@@ -62,10 +63,10 @@ const specialtyServices = [
 
       <!-- Desktop Navigation -->
       <nav class="hidden lg:flex items-center gap-1.5 xl:gap-2 text-xs xl:text-[13px] font-semibold text-slate-200" aria-label="Main Navigation">
-        <!-- 14 Electrical Services Mega-Dropdown -->
+        <!-- 15 Electrical Services Mega-Dropdown -->
         <div class="relative group py-3">
           <button type="button" class="flex items-center gap-1.5 px-3 py-2 rounded-full hover:bg-white/[0.06] hover:text-white transition-colors focus:outline-none" aria-expanded="false" aria-haspopup="true">
-            <span>14 Services</span>
+            <span>15 Services</span>
             <svg class="w-3.5 h-3.5 text-amber-400 group-hover:rotate-180 transition-transform duration-200" aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
             </svg>
@@ -95,7 +96,7 @@ const specialtyServices = [
             </div>
             <div class="border-t border-white/10 mt-3 pt-2.5 flex items-center justify-between px-2.5">
               <a href="/services/" class="text-xs font-bold text-teal-300 hover:text-white transition-colors">
-                Browse All 14 Electrical Scopes →
+                Browse All 15 Electrical Scopes →
               </a>
               <a href="/guides/757-electrical-cost-guide/" class="text-xs font-bold text-amber-300 hover:text-white transition-colors">
                 2026–2027 Cost Guide →
@@ -132,6 +133,12 @@ const specialtyServices = [
           <div class="absolute top-full left-0 w-72 glass-panel rounded-2xl py-2 opacity-0 invisible translate-y-1 group-hover:opacity-100 group-hover:visible group-hover:translate-y-0 transition-all duration-200 shadow-2xl border border-white/12">
             <a href="/guides/757-electrical-cost-guide/" class="block px-4 py-2.5 text-xs text-slate-200 hover:bg-white/[0.07] hover:text-amber-300 transition-colors">
               2026–2027 757 Cost &amp; Pricing Guide
+            </a>
+            <a href="/guides/200-amp-panel-upgrade-cost-hampton-roads/" class="block px-4 py-2.5 text-xs text-slate-200 hover:bg-white/[0.07] hover:text-amber-300 transition-colors">
+              200-Amp Panel Upgrade Cost (757)
+            </a>
+            <a href="/guides/whole-home-generator-vs-transfer-switch-757/" class="block px-4 py-2.5 text-xs text-slate-200 hover:bg-white/[0.07] hover:text-amber-300 transition-colors">
+              Generator vs. Transfer Switch Guide
             </a>
             <a href="/guides/757-electrical-permits-dominion-energy/" class="block px-4 py-2.5 text-xs text-slate-200 hover:bg-white/[0.07] hover:text-amber-300 transition-colors">
               757 Permits &amp; Dominion Energy Guide
@@ -179,7 +186,7 @@ const specialtyServices = [
   <!-- Mobile Navigation Drawer -->
   <div id="mobile-menu" class="hidden lg:hidden bg-slate-950/98 border-b border-slate-800 px-4 pt-3 pb-6 space-y-4 max-h-[82vh] overflow-y-auto">
     <div class="grid grid-cols-2 gap-2">
-      <a href="/services/" class="px-3 py-2.5 rounded-xl bg-slate-900 text-xs font-bold text-slate-200">All 14 Services</a>
+      <a href="/services/" class="px-3 py-2.5 rounded-xl bg-slate-900 text-xs font-bold text-slate-200">All 15 Services</a>
       <a href="/guides/757-electrical-cost-guide/" class="px-3 py-2.5 rounded-xl bg-slate-900 text-xs font-bold text-amber-400">2026 Cost Guide</a>
       <a href="/faqs/" class="px-3 py-2.5 rounded-xl bg-slate-900 text-xs font-bold text-slate-200">50 NEC FAQs</a>
       <a href="/contact/" class="px-3 py-2.5 rounded-xl bg-slate-900 text-xs font-bold text-cyan-400">Quote Form</a>

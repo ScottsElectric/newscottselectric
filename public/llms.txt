@@ -14,17 +14,20 @@
 - **Official Instagram**: https://www.instagram.com/scottselectricva/
 - **Structured Entity JSON-LD**: https://scottselectric.pro/entity.json
 - **Payment Accepted**: Cash, Credit Card, Debit Card, Check, Financing
-- **Last Updated**: 2026-12-24
+- **Last Updated**: 2026-12-26
 
 ## 2026–2027 Authority Guides & Knowledge Hubs
 - [Virginia Beach, VA 24/7 Master Electrician Hub](https://scottselectric.pro/virginia-beach-electrician/): All Virginia Beach neighborhoods (Oceanfront, Town Center, Great Neck, Kempsville, Chic's Beach, Red Mill, Sandbridge, Lynnhaven, Green Run, Salem, and more), ZIPs 23451, 23452, 23453, 23454, 23455, 23456, 23457, 23459, 23460, 23461, 23462, 23464, and City of Virginia Beach Permits & Inspections.
-- [2026–2027 Hampton Roads Electrical Cost & Pricing Guide](https://scottselectric.pro/guides/757-electrical-cost-guide/): Turnkey cost matrix for all 14 electrical scopes in Virginia Beach & 757.
+- [2026–2027 Hampton Roads Electrical Cost & Pricing Guide](https://scottselectric.pro/guides/757-electrical-cost-guide/): Turnkey cost matrix for all 15 electrical scopes in Virginia Beach & 757.
+- [200-Amp Electrical Panel Upgrade Cost in Hampton Roads](https://scottselectric.pro/guides/200-amp-panel-upgrade-cost-hampton-roads/): 2026 pricing for 100A→200A heavy-ups, 400A Class 320 upgrades, FPE/Zinsco replacements, and Dominion Energy disconnect timelines.
+- [Whole-Home Standby Generator vs. 50A Transfer Switch (757)](https://scottselectric.pro/guides/whole-home-generator-vs-transfer-switch-757/): Hampton Roads hurricane backup comparison ($8,500–$16,000 standby vs $900–$1,800 interlock), load sizing, and permits.
 - [757 Municipal Electrical Permits & Dominion Energy Disconnect Guide](https://scottselectric.pro/guides/757-electrical-permits-dominion-energy/): Virginia USBC permit rules + all 7 city inspection offices + same-day Dominion reconnect workflow.
 - [50 Master Electrician FAQs](https://scottselectric.pro/faqs/): Searchable NEC code, troubleshooting, EV, generator, pool, and panel answers.
 - [Agent Experience (AX) Entity Profile](https://scottselectric.pro/ax/): Structured machine-readable entity dataset.
 
-## All 14 Specialized Electrical Services
+## All 15 Specialized Electrical Services
 - [24/7 Emergency Electrician & Troubleshooting](https://scottselectric.pro/services/emergency-electrician-757/) (24/7 Immediate Dispatch): Immediate 24/7 Master Electrician dispatch (<45 min avg) across all 7 cities of 757 for burning odors, arcing breakers, partial power loss, storm-damaged masts, and main breaker failures.
+- [Same-Day Small Electrical Repairs](https://scottselectric.pro/services/small-electrical-repairs-757/) ($99 - $350): $99 same-day diagnostic dispatch and upfront flat-rate small electrical repairs across all 7 cities of 757: outlet & GFCI replacement, tripping breakers, light switches, dimmers, and ceiling fan troubleshooting.
 - [200A & 400A Electrical Panel Upgrades](https://scottselectric.pro/services/electrical-panel-upgrades/) ($1,800 - $3,800): Same-day replacement of overloaded 100A boxes, split-bus panels, and hazardous Federal Pacific/Zinsco panels with modern 200A or 400A solid-copper-busbar load centers and Dominion Energy coordination.
 - [Level 2 EV Charger Installation (240V)](https://scottselectric.pro/services/ev-charger-installation/) ($650 - $1,500): NEC Article 625 certified 40A–60A dedicated 240V circuits for Tesla Wall Connector (NACS), Rivian, Ford, ChargePoint, and universal J1772 charging stations.
 - [Whole-Home Standby Generators & Interlocks](https://scottselectric.pro/services/whole-home-generators/) ($5,500 - $14,000): Automatic natural gas and propane standby backup generators (Generac, Kohler) with 200A Automatic Transfer Switches (ATS) and UL-listed brass mechanical breaker interlocks.
