@@ -681,6 +681,94 @@
       ]
     },
     {
+      "@type": "Person",
+      "@id": "https://scottselectric.pro/#master-electrician-reviewer",
+      "name": "Scott's Electric Master Electrician Team",
+      "jobTitle": "Licensed Virginia Master Electrician & VA Class A Electrical Contractor",
+      "description": "Licensed & insured Virginia Master Electricians (VA Class A Contractor, est. 2012) reviewing Hampton Roads electrical pricing, NEC 2020/2023 code compliance, and Dominion Energy permitting guidance.",
+      "url": "https://scottselectric.pro/about/",
+      "image": "https://scottselectric.pro/assets/images/scotts_electric_logo_transparent.png",
+      "telephone": "+1-757-536-0478",
+      "sameAs": [
+        "https://www.instagram.com/scottselectricva/"
+      ],
+      "worksFor": {
+        "@id": "https://scottselectric.pro/#organization"
+      },
+      "hasCredential": {
+        "@type": "EducationalOccupationalCredential",
+        "credentialCategory": "license",
+        "name": "Virginia Master Electrician - Licensed & Insured VA Class A Contractor"
+      },
+      "areaServed": [
+        {
+          "@type": "City",
+          "name": "Virginia Beach, VA",
+          "sameAs": [
+            "https://en.wikipedia.org/wiki/Virginia_Beach,_Virginia",
+            "https://www.wikidata.org/wiki/Q49259"
+          ]
+        },
+        {
+          "@type": "City",
+          "name": "Norfolk, VA",
+          "sameAs": [
+            "https://en.wikipedia.org/wiki/Norfolk,_Virginia",
+            "https://www.wikidata.org/wiki/Q49231"
+          ]
+        },
+        {
+          "@type": "City",
+          "name": "Chesapeake, VA",
+          "sameAs": [
+            "https://en.wikipedia.org/wiki/Chesapeake,_Virginia",
+            "https://www.wikidata.org/wiki/Q49225"
+          ]
+        },
+        {
+          "@type": "City",
+          "name": "Newport News, VA",
+          "sameAs": [
+            "https://en.wikipedia.org/wiki/Newport_News,_Virginia",
+            "https://www.wikidata.org/wiki/Q49239"
+          ]
+        },
+        {
+          "@type": "City",
+          "name": "Hampton, VA",
+          "sameAs": [
+            "https://en.wikipedia.org/wiki/Hampton,_Virginia",
+            "https://www.wikidata.org/wiki/Q49229"
+          ]
+        },
+        {
+          "@type": "City",
+          "name": "Portsmouth, VA",
+          "sameAs": [
+            "https://en.wikipedia.org/wiki/Portsmouth,_Virginia",
+            "https://www.wikidata.org/wiki/Q49246"
+          ]
+        },
+        {
+          "@type": "City",
+          "name": "Suffolk, VA",
+          "sameAs": [
+            "https://en.wikipedia.org/wiki/Suffolk,_Virginia",
+            "https://www.wikidata.org/wiki/Q49255"
+          ]
+        }
+      ],
+      "knowsAbout": [
+        "National Electrical Code (NEC 2020 & NEC 2023)",
+        "Virginia Uniform Statewide Building Code (USBC)",
+        "200A & 400A Electrical Panel Upgrades",
+        "Dominion Energy Virginia Disconnect & White-Card Reconnects",
+        "Level 2 EV Charger Installations (NEC Article 625)",
+        "Whole-Home Standby Generators & Transfer Switches (NEC Article 702)",
+        "Federal Pacific, Zinsco & Fuse Box Remediation"
+      ]
+    },
+    {
       "@type": "WebSite",
       "@id": "https://scottselectric.pro/#website",
       "url": "https://scottselectric.pro/",

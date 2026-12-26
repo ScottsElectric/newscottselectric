@@ -1,6 +1,7 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import AEODirectAnswer from '../../components/AEODirectAnswer.astro';
+import EEATAuthorCard from '../../components/EEATAuthorCard.astro';
 import InteractiveQuoteCalculator from '../../components/InteractiveQuoteCalculator.jsx';
 import AEOFAQ from '../../components/AEOFAQ.astro';
 import { siteConfig } from '../../config/site.js';
@@ -138,6 +139,7 @@ const articleSchema = {
   "datePublished": "2026-12-26",
   "dateModified": siteConfig.lastUpdated,
   "author": { "@id": `${siteConfig.url}/#organization` },
+  "reviewedBy": { "@id": `${siteConfig.url}/#master-electrician-reviewer` },
   "publisher": { "@id": `${siteConfig.url}/#organization` },
   "mainEntityOfPage": fullUrl,
   "about": [
@@ -172,12 +174,15 @@ const articleSchema = {
         <p class="text-sm sm:text-lg text-coastal-slate leading-relaxed speakable">
           Preparing for Coastal Virginia hurricane and Nor'easter outages? Compare a turnkey automatic standby generator (Generac/Kohler with 200A ATS) against a 50-amp portable generator interlock or manual transfer switch—real 2026 Hampton Roads costs, load sizing, and municipal permit steps.
         </p>
-        <div class="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5">
+        <div class="pt-2 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3.5">
           <a href="tel:7575360478" class="cta-phone-beam inline-flex items-center justify-center bg-coastal-navy hover:bg-slate-800 text-white font-extrabold px-7 py-4 rounded-2xl text-sm shadow-coastal-elevated whitespace-nowrap">
             Call for Quote: (757) 536-0478
           </a>
+          <a href="/tools/electrical-cost-calculator/" class="inline-flex items-center justify-center bg-amber-400 hover:bg-amber-300 text-coastal-navy font-extrabold px-6 py-4 rounded-2xl text-sm whitespace-nowrap">
+            Estimate Generator Cost →
+          </a>
           <a href="/services/whole-home-generators/" class="inline-flex items-center justify-center bg-white border border-coastal-navy/20 hover:border-teal-700 text-coastal-navy font-bold px-6 py-4 rounded-2xl text-sm whitespace-nowrap">
-            View Standby &amp; Interlock Service →
+            Standby &amp; Interlock Service →
           </a>
         </div>
       </div>
@@ -310,6 +315,12 @@ const articleSchema = {
           <p class="text-xs text-coastal-slate leading-relaxed">See transparent turnkey pricing across all 15 residential and commercial electrical scopes in Hampton Roads.</p>
         </a>
       </div>
+      <!-- Verified E-E-A-T Technical Review -->
+      <EEATAuthorCard
+        dateUpdated={siteConfig.lastUpdated}
+        topic="NEC Article 702 standby generator sizing, 50A portable interlocks, NFPA 37 clearances, and 757 permitting"
+        variant="sand"
+      />
     </div>
   </section>
 

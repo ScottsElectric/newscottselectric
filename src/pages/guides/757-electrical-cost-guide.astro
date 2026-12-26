@@ -1,6 +1,7 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import AEODirectAnswer from '../../components/AEODirectAnswer.astro';
+import EEATAuthorCard from '../../components/EEATAuthorCard.astro';
 import InteractiveQuoteCalculator from '../../components/InteractiveQuoteCalculator.jsx';
 import AEOFAQ from '../../components/AEOFAQ.astro';
 import { siteConfig } from '../../config/site.js';
@@ -179,6 +180,7 @@ const articleSchema = {
   "datePublished": "2026-01-15",
   "dateModified": siteConfig.lastUpdated,
   "author": { "@id": `${siteConfig.url}/#organization` },
+  "reviewedBy": { "@id": `${siteConfig.url}/#master-electrician-reviewer` },
   "publisher": { "@id": `${siteConfig.url}/#organization` },
   "mainEntityOfPage": fullUrl,
   "proficiencyLevel": "Beginner to Expert",
@@ -218,8 +220,11 @@ const articleSchema = {
           <a href="tel:7575360478" class="cta-phone-beam bg-coastal-navy hover:bg-slate-800 text-white font-extrabold px-7 py-4 rounded-2xl text-sm shadow-coastal-elevated">
             Call for Exact Quote: (757) 536-0478
           </a>
+          <a href="/tools/electrical-cost-calculator/" class="bg-amber-400 hover:bg-amber-300 text-coastal-navy font-extrabold px-6 py-4 rounded-2xl text-sm">
+            Launch 2026 Cost Calculator →
+          </a>
           <a href="#calculator" class="bg-white border border-coastal-navy/20 hover:border-teal-700 text-coastal-navy font-bold px-6 py-4 rounded-2xl text-sm">
-            Interactive NEC Load &amp; Cost Calculator ↓
+            NEC Load Check ↓
           </a>
         </div>
       </div>
@@ -338,6 +343,14 @@ const articleSchema = {
             Modern Virginia USBC code inspections verify NEC 230.67 whole-home surge protection, NEC 210.8 240V garage/outdoor GFCI breakers, and dual copper ground rods—higher component cost upfront, exponentially higher fire and appliance protection.
           </p>
         </div>
+      </div>
+      <!-- Verified E-E-A-T Technical Review -->
+      <div class="pt-4">
+        <EEATAuthorCard
+          dateUpdated={siteConfig.lastUpdated}
+          topic="2026–2027 Hampton Roads residential & commercial electrical pricing benchmarks"
+          variant="sand"
+        />
       </div>
     </div>
   </section>

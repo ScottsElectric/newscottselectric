@@ -155,7 +155,7 @@ Last Verified: 2026-12-26
 
 ---
 
-## 4. Complete 34-URL Canonical Site Directory
+## 4. Complete 35-URL Canonical Site Directory
 
 - https://scottselectric.pro/
 - https://scottselectric.pro/services/
@@ -178,6 +178,7 @@ Last Verified: 2026-12-26
 - https://scottselectric.pro/guides/200-amp-panel-upgrade-cost-hampton-roads/
 - https://scottselectric.pro/guides/whole-home-generator-vs-transfer-switch-757/
 - https://scottselectric.pro/guides/757-electrical-permits-dominion-energy/
+- https://scottselectric.pro/tools/electrical-cost-calculator/
 - https://scottselectric.pro/virginia-beach-electrician/
 - https://scottselectric.pro/norfolk-electrician/
 - https://scottselectric.pro/chesapeake-electrician/

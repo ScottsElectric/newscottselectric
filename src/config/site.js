@@ -239,8 +239,53 @@ export const siteConfig = {
       url: "https://scottselectric.pro/guides/757-electrical-permits-dominion-energy/",
       slug: "/guides/757-electrical-permits-dominion-energy/"
     }
+  ],
+  tools: [
+    {
+      title: "2026 Hampton Roads Electrical Cost Calculator",
+      url: "https://scottselectric.pro/tools/electrical-cost-calculator/",
+      slug: "/tools/electrical-cost-calculator/",
+      description: "Instant 2026 electrical project cost estimator for all 7 Hampton Roads cities covering 200A/400A panel upgrades, Level 2 EV chargers, standby generators, 50A interlocks, subpanels, and small repairs."
+    }
   ]
 };
+
+export function getMasterElectricianReviewerSchema() {
+  return {
+    "@type": "Person",
+    "@id": `${siteConfig.url}/#master-electrician-reviewer`,
+    "name": "Scott's Electric Master Electrician Team",
+    "jobTitle": "Licensed Virginia Master Electrician & VA Class A Electrical Contractor",
+    "description": "Licensed & insured Virginia Master Electricians (VA Class A Contractor, est. 2012) reviewing Hampton Roads electrical pricing, NEC 2020/2023 code compliance, and Dominion Energy permitting guidance.",
+    "url": `${siteConfig.url}/about/`,
+    "image": siteConfig.logoTransparent,
+    "telephone": siteConfig.phoneE164,
+    "sameAs": siteConfig.sameAs,
+    "worksFor": { "@id": `${siteConfig.url}/#organization` },
+    "hasCredential": {
+      "@type": "EducationalOccupationalCredential",
+      "credentialCategory": "license",
+      "name": siteConfig.license
+    },
+    "areaServed": siteConfig.serviceAreas.map((area) => ({
+      "@type": "City",
+      "name": `${area.name}, VA`,
+      "sameAs": [
+        `https://en.wikipedia.org/wiki/${area.name.replace(/ /g, '_')},_Virginia`,
+        ...(area.wikidata ? [area.wikidata] : [])
+      ]
+    })),
+    "knowsAbout": [
+      "National Electrical Code (NEC 2020 & NEC 2023)",
+      "Virginia Uniform Statewide Building Code (USBC)",
+      "200A & 400A Electrical Panel Upgrades",
+      "Dominion Energy Virginia Disconnect & White-Card Reconnects",
+      "Level 2 EV Charger Installations (NEC Article 625)",
+      "Whole-Home Standby Generators & Transfer Switches (NEC Article 702)",
+      "Federal Pacific, Zinsco & Fuse Box Remediation"
+    ]
+  };
+}
 
 export function getBusinessSchema(cityName = "Hampton Roads") {
   const currentArea = siteConfig.serviceAreas.find(a => a.name.toLowerCase() === cityName.toLowerCase());

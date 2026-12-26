@@ -17,6 +17,7 @@
 - **Last Updated**: 2026-12-26
 
 ## 2026–2027 Authority Guides & Knowledge Hubs
+- [2026 Hampton Roads Electrical Cost Calculator](https://scottselectric.pro/tools/electrical-cost-calculator/): Interactive zero-dependency estimator for 200A/400A panels, Level 2 EV chargers, standby generators, 50A interlocks, subpanels, and small repairs across all 7 cities with local permit notes.
 - [Virginia Beach, VA 24/7 Master Electrician Hub](https://scottselectric.pro/virginia-beach-electrician/): All Virginia Beach neighborhoods (Oceanfront, Town Center, Great Neck, Kempsville, Chic's Beach, Red Mill, Sandbridge, Lynnhaven, Green Run, Salem, and more), ZIPs 23451, 23452, 23453, 23454, 23455, 23456, 23457, 23459, 23460, 23461, 23462, 23464, and City of Virginia Beach Permits & Inspections.
 - [2026–2027 Hampton Roads Electrical Cost & Pricing Guide](https://scottselectric.pro/guides/757-electrical-cost-guide/): Turnkey cost matrix for all 15 electrical scopes in Virginia Beach & 757.
 - [200-Amp Electrical Panel Upgrade Cost in Hampton Roads](https://scottselectric.pro/guides/200-amp-panel-upgrade-cost-hampton-roads/): 2026 pricing for 100A→200A heavy-ups, 400A Class 320 upgrades, FPE/Zinsco replacements, and Dominion Energy disconnect timelines.

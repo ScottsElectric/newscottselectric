@@ -58,11 +58,14 @@ const moreServices = [
         <div class="font-mono text-[11px] text-slate-300 leading-relaxed">
           Located in all 7 cities: {cities.map(c => c.name).join(', ')} — always there by your side.
         </div>
-        <div class="pt-1 space-y-1.5 text-xs">
-          <a href="/guides/757-electrical-cost-guide/" class="block font-bold text-amber-400 hover:text-white">
+        <div class="pt-1 space-y-1 text-xs">
+          <a href="/tools/electrical-cost-calculator/" class="block py-1.5 font-bold text-amber-300 hover:text-white">
+            → 2026 Electrical Cost Calculator
+          </a>
+          <a href="/guides/757-electrical-cost-guide/" class="block py-1.5 font-bold text-amber-400 hover:text-white">
             → 2026–2027 757 Electrical Cost Guide
           </a>
-          <a href="/guides/757-electrical-permits-dominion-energy/" class="block font-bold text-cyan-400 hover:text-white">
+          <a href="/guides/757-electrical-permits-dominion-energy/" class="block py-1.5 font-bold text-cyan-400 hover:text-white">
             → 757 Permits &amp; Dominion Energy Guide
           </a>
         </div>
@@ -147,20 +150,21 @@ const moreServices = [
     </div>
 
     <!-- Bottom Legal Bar -->
-    <div class="mt-12 pt-6 border-t border-slate-900 flex flex-col lg:flex-row items-start lg:items-center justify-between text-xs text-slate-500 gap-4">
+    <div class="mt-12 pt-6 border-t border-slate-900 flex flex-col lg:flex-row items-start lg:items-center justify-between text-xs text-slate-300 gap-4">
       <div>
         &copy; {new Date().getFullYear()} Scott's Electric LLC. All rights reserved. Licensed &amp; Insured Virginia Master Electrician serving all 7 cities of 757.
       </div>
 
       <div class="flex flex-wrap items-center gap-4 sm:gap-5 shrink-0">
-        <a href="/services/" class="hover:text-slate-300">All Services</a>
-        <a href="/about/" class="hover:text-slate-300">About</a>
-        <a href="/faqs/" class="hover:text-slate-300">50 FAQs</a>
-        <a href="/ax/" class="hover:text-slate-300">AI / AX Entity</a>
-        <a href="/privacy/" class="hover:text-slate-300">Privacy</a>
-        <a href="/terms/" class="hover:text-slate-300">Terms</a>
-        <a href="/sitemap.xml" class="hover:text-slate-300">Sitemap</a>
-        <a href="/image-sitemap.xml" class="hover:text-slate-300">Image Sitemap</a>
+        <a href="/services/" class="py-1 hover:text-white">All Services</a>
+        <a href="/tools/electrical-cost-calculator/" class="py-1 hover:text-white">Cost Calculator</a>
+        <a href="/about/" class="py-1 hover:text-white">About</a>
+        <a href="/faqs/" class="py-1 hover:text-white">50 FAQs</a>
+        <a href="/ax/" class="py-1 hover:text-white">AI / AX Entity</a>
+        <a href="/privacy/" class="py-1 hover:text-white">Privacy</a>
+        <a href="/terms/" class="py-1 hover:text-white">Terms</a>
+        <a href="/sitemap.xml" class="py-1 hover:text-white">Sitemap</a>
+        <a href="/image-sitemap.xml" class="py-1 hover:text-white">Image Sitemap</a>
       </div>
     </div>
   </div>
