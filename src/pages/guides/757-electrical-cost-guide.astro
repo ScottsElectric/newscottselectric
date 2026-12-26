@@ -130,6 +130,18 @@ const pricingMatrix = [
 
 const costFaqs = [
   {
+    question: "What are the typical costs for an electrician in Norfolk?",
+    answer: "In Norfolk and across Hampton Roads in 2026, licensed electrician hourly labor benchmarks run $95 to $150 per hour, with standard troubleshooting dispatch fees starting at $89 to $149 and full Master Electrician safety/PICRA audits at $199 to $350. Most common residential jobs are priced upfront as flat-rate projects: outlet or switch repair runs $150 to $350, dedicated 20A/240V circuits run $350 to $750, Level 2 EV charger circuits run $650 to $1,500, and turnkey 200A electrical panel upgrades run $1,800 to $3,800."
+  },
+  {
+    question: "How much does it cost to upgrade an electrical panel?",
+    answer: "A standard 200-amp main-breaker electrical panel upgrade in Norfolk, Virginia Beach, and Hampton Roads costs $1,800 to $3,800 turnkey, while a 400-amp (Class 320) dual-panel heavy-up runs $3,900 to $7,500+. Turnkey pricing includes a UL-listed Siemens, Square D, or Eaton copper-busbar panel, NEC 230.67 whole-home surge protection, dual copper ground rods, municipal electrical permits, and same-day Dominion Energy disconnect and reconnect coordination."
+  },
+  {
+    question: "How much does it cost to install a home EV charger?",
+    answer: "Installing a dedicated Level 2 240V home EV charger circuit (40A to 60A) in Hampton Roads costs $650 to $1,500 depending on wire run distance from your panel. Pricing covers an NEC 220.82 load calculation, 6-AWG copper wiring, a 2-pole breaker, municipal electrical permitting, and either hardwiring your Tesla/ChargePoint/Wallbox connector or installing an EV-rated Hubbell NEMA 14-50 receptacle—short garage runs land near $650 to $850, while 55-to-85-foot crawlspace, attic, or conduit runs range from $1,150 to $1,500."
+  },
+  {
     question: "Why does electrical pricing vary between two homes with the same square footage in 757?",
     answer: "Four physical variables drive electrical installation labor and material costs in Hampton Roads: (1) wire run distance and access path (open crawlspace/attic vs finished slab-on-grade ceiling), (2) exterior coastal corrosion requiring NEMA 3R/4X stainless or PVC hardware near Chesapeake Bay/Atlantic Ocean, (3) existing panel busbar headroom vs needing load management, and (4) underground trenching footage."
   },
@@ -209,17 +221,17 @@ const articleSchema = {
   <section class="py-8 coastal-ocean-surface">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <AEODirectAnswer
-        question="What do licensed Master Electricians charge for major residential projects in Hampton Roads (757) in 2026–2027?"
-        summary="Across the 7 cities of Hampton Roads in 2026–2027, turnkey 200A panel upgrades average $1,800–$3,800, Level 2 EV charger circuits average $650–$1,500, portable generator interlocks + inlets cost $750–$1,450, whole-home standby generators range from $5,500–$14,000, NEC 680 hot tub/pool wiring runs $850–$2,900, and whole-home surge protection costs $395–$850."
+        question="Direct Answer: Typical Electrician Costs in Norfolk & Hampton Roads (2026)"
+        summary="In Norfolk and across Hampton Roads (757) in 2026, licensed electrician hourly labor runs $95–$150/hr with troubleshooting service calls from $89–$149 and Master Electrician safety audits at $199–$350. Common upfront flat-rate jobs include outlet or switch repair ($150–$350), Level 2 EV charger circuits ($650–$1,500), portable generator interlocks ($750–$1,450), turnkey 200A electrical panel upgrades ($1,800–$3,800 including Dominion Energy coordination and city permits), and whole-home standby generators ($5,500–$14,000)."
         facts={[
-          { label: "200A Panel Heavy-Up", value: "$1,800 – $3,800 Turnkey", highlight: true },
-          { label: "Level 2 EV Circuit", value: "$650 – $1,500 Installed" },
-          { label: "Whole-Home Surge SPD", value: "$395 – $850 Complete", highlight: true },
-          { label: "Hot Tub / Pool Pad", value: "$850 – $2,900+ (NEC 680)" },
-          { label: "Generator Interlock / Standby", value: "$750 Interlock • $5.5k+ Standby" },
+          { label: "Service Call / Hourly Rate", value: "$89–$149 Dispatch • $95–$150/hr", highlight: true },
+          { label: "Outlet / Switch Repair", value: "$150 – $350 Flat Rate" },
+          { label: "200A Panel Upgrade", value: "$1,800 – $3,800 Turnkey", highlight: true },
+          { label: "Home EV Charger (240V)", value: "$650 – $1,500 Installed" },
+          { label: "Generator Interlock / Standby", value: "$750–$1,450 • $5.5k–$14k" },
           { label: "Direct Quote Line", value: "(757) 536-0478" }
         ]}
-        cityName="Hampton Roads (757)"
+        cityName="Norfolk & Hampton Roads (757)"
       />
     </div>
   </section>
