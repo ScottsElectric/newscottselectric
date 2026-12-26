@@ -155,6 +155,8 @@ const howToSchema = {
               <img
                 src={heroPhotoSrc}
                 alt={heroAlt}
+                fetchpriority="high"
+                decoding="async"
                 style={`object-position: ${heroFx}% ${heroFy}%;`}
                 class="w-full h-full object-cover hf-cam-push-in"
               />
